@@ -17,18 +17,17 @@ for item in os.listdir(directory):
 
 arr = [30, 36, 42, 48, 52]
 
+z_vals = np.round(np.linspace(1.9, 2.1, 8), 3)
 
-z_vals = np.round(np.linspace(5.42, 5.52, 16), 3)
-
-M_vals = [7]
-R = 70 
+M_vals = [10]
+R = 50
 
 
 for L in arr:
     for z in z_vals:
         for M in M_vals:
             for r in range(1, R+1): 
-                sp = {"z": float(z), "M": M, "L": L, "lat": "square", "run": r}
+                sp = {"z": float(z), "M": M, "L": L, "lat": "triangular", "run": r, "param": "demixed"}
                 job = project.open_job(sp).init()
                 print(job)
 
@@ -38,5 +37,10 @@ for str in ["crystal", "density", "demixed"]:
         for f in files:
             if os.path.isfile(f): 
                 os.remove(f)
+
+files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/results/", "*"))
+for f in files:
+    if os.path.isfile(f): 
+        os.remove(f)
 
 print(arr)

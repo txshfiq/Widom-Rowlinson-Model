@@ -87,38 +87,3 @@ def plot_network(G, pos, nodes, lat):
                    )
 
     fig.show()
-
-
-if __name__ == '__main__':
-    
-    parser = argparse.ArgumentParser()
-
-    parser.add_argument(
-        "-L", "--L",
-        type=int,
-        required=True,
-        help="Dimensional quantity for number of unit cells (basically lattice size L)"
-    )
-    parser.add_argument(
-        "-l", "--lattice",
-        type=str,
-        required=True,
-        help="Lattice type"
-    )
-
-    args = parser.parse_args()
-
-    lattice_graph = arch_lattices.gen_lattice(args.lattice, [args.L , args.L], False)
-
-    graph = lattice_graph.to_networkx()                     # converting original NetKet lattice graph to NetworkX graph for coloring and display
-    nodes = []                                              # 1D vector that stores species/vacancy identities of each node
-
-    with open("node_color_data.txt") as f:                  # get equilibriated system's nodes from main.cpp file, to be handled by NetworkX to display network graph
-        for x in f:
-            nodes.append(int(x))
-
-    plot_network(graph, lattice_graph.positions, nodes, args.lattice)
-
-    # diagnostics/tests
-
-    

@@ -1,0 +1,284 @@
+from collections import deque
+import os
+import glob
+import time
+from typing import Dict, List, Optional
+from lattice import adjacency_list, lattice_graph
+import pandas as pd
+import numpy as np
+from tqdm import tqdm
+import gcol
+
+
+def binder_cumulant(data: np.ndarray) -> float:
+    s_2 = data**2
+    s_4 = data**4
+    U_L = 1 - (1 / 3) * (np.mean(s_4) / np.mean(s_2)**2)
+    return U_L
+
+
+def critical_exponent(M: int, parameter: str):
+    if M == 2 or parameter == "crystal":
+        return {"alpha": 0, "beta": 1/8, "gamma": 7/4, "delta": 15, "eta": 1/4, "nu": 1}
+    elif M == 3:
+        return {"alpha": 1/3, "beta": 1/9, "gamma": 13/9, "delta": 14, "eta": 4/15, "nu": 5/6}
+    elif M == 4:
+        return {"alpha": 2/3, "beta": 1/12, "gamma": 7/6, "delta": 15, "eta": 1/4, "nu": 2/3}
+    else:
+        return None
+
+
+def susceptibility(data: np.ndarray, M: int, L: int, parameter: str) -> float:
+    crit = critical_exponent(M, parameter)
+    if crit is None:
+        return np.var(data)
+    nu = crit["nu"]
+    gamma = crit["gamma"]
+    return np.var(data) * (L ** (gamma / nu))
+
+
+def sublattice_locations(size: int, lattice_type: str = "square") -> Dict[int, int]:
+    G = lattice_graph(size, lattice_type)
+
+    try:
+        return gcol.node_k_coloring(G, k=2)
+    except ValueError:
+        pass
+
+    try:
+        return gcol.node_k_coloring(G, k=3)
+    except ValueError:
+        pass
+
+    raise ValueError("Graph is neither 2-colorable nor 3-colorable.")
+
+
+def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator) -> List[int]:
+    lattice_adjacency_list = adjacency_list(size, lattice_type)
+
+    nodes = [0] * len(lattice_adjacency_list)
+
+    p = (M * z) / ((M * z) + 1)
+
+    for i in range(len(nodes)):
+        if rng.random() >= p:
+            continue
+
+        k = rng.integers(1, M + 1)
+        conflict = False
+
+        for index in lattice_adjacency_list[i]:
+            if k != nodes[index] and nodes[index] != 0:
+                conflict = True
+                break
+
+        if not conflict:
+            nodes[i] = k
+
+    return nodes
+
+class LatticeSimulation:
+    def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None):
+        self.z = z
+        self.size = L
+        self.M = M
+        self.lattice_type = lat
+        self.p = p
+        self.rng = rng if rng is not None else np.random.default_rng()
+        self.adjacency_list = adjacency_list(L, lat)
+        self.lattice = lattice_init(z, L, M, lat, self.rng)
+        self.sublattices_dict = sublattice_locations(L, lat)
+        self.k = max(self.sublattices_dict.values()) + 1
+
+        if param is None:
+            param = ["crystal", "demixed"]
+
+        if isinstance(param, (list, tuple)):
+            self.param = list(param)
+        else:
+            self.param = [str(param)]
+
+    def graph_details(self):
+        N = len(self.adjacency_list)
+        L = (np.sqrt(N))
+        
+        print(f"Number of nodes: {N}")
+        print(f"Effective Lattice dimensions: {L} x {L}")
+
+    def cluster_finder(self, start_node: int) -> List[int]:
+        visited = [False] * len(self.lattice)
+        queue = deque([start_node])
+        cluster = []
+        target_value = self.lattice[start_node]
+
+        visited[start_node] = True
+
+        while queue:
+            current = queue.popleft()
+            cluster.append(current)
+            for neighbor in self.adjacency_list[current]:
+                if not visited[neighbor] and self.lattice[neighbor] == target_value:
+                    visited[neighbor] = True
+                    queue.append(neighbor)
+
+        return cluster
+
+    def bernoulli(self, p) -> bool:
+        return self.rng.random() < p
+
+    def old_metropolis_step(self) -> None:
+        nodes = self.lattice
+        for i in range(len(nodes)):
+            I = nodes[i]
+            I_trial = self.rng.integers(0, self.M+1)
+
+            if I_trial == 0:
+                if I != 0:
+                    X = self.rng.random()
+                    if X < 1/self.z:
+                        nodes[i] = 0
+                    else:
+                        continue
+                else:
+                    continue
+            elif I_trial != 0:
+                if I == 0:
+                    X = self.rng.random()
+                    conflict = False
+                    for index in self.adjacency_list[i]:
+                        if I_trial != nodes[index] and nodes[index] != 0:
+                            conflict = True
+                            continue
+                    if not conflict and X < self.z:
+                        nodes[i] = I_trial
+                else:
+                    conflict = False
+                    for index in self.adjacency_list[i]:
+                        if I_trial != nodes[index] and nodes[index] != 0:
+                            conflict = True
+                            continue
+                    if not conflict:
+                        nodes[i] = I_trial
+
+
+    def metropolis_step(self) -> None:
+        nodes = self.lattice
+        for _ in range(len(nodes)):
+            A_remove = self.bernoulli(min(1.0, 1.0 / (self.z * self.M * self.p)))
+            A_insert = self.bernoulli(min(1.0, self.z * self.M * self.p))
+            p_remove = self.bernoulli(self.p)
+
+            i = self.rng.integers(0, len(nodes))
+            k = self.rng.integers(1, self.M + 1)
+
+            if nodes[i] != 0:
+                if p_remove:
+                    if A_remove:
+                        nodes[i] = 0
+                else:
+                    cluster = self.cluster_finder(i)
+                    col = self.rng.integers(1, self.M + 1)
+                    while col == nodes[i]:
+                        col = self.rng.integers(1, self.M + 1)
+                    for v in cluster:
+                        nodes[v] = col
+            else:
+                if A_insert:
+                    conflict = False
+                    for index in self.adjacency_list[i]:
+                        if k != nodes[index] and nodes[index] != 0:
+                            conflict = True
+                            break
+                    if not conflict:
+                        nodes[i] = k
+
+    def demixed(self, lattice) -> float:
+        arr = np.asarray(lattice, dtype=int).ravel()
+        counts = np.bincount(arr, minlength=self.M + 1)[1 : self.M + 1]
+        occupied = counts.sum()
+        if occupied == 0:
+            return 0.0
+        m_i = counts / occupied
+        angles = 2 * np.pi * np.arange(self.M) / self.M
+        total = np.dot(m_i, np.exp(-1j * angles))
+        return abs(total)
+
+    def density(self, lattice: np.ndarray) -> float:
+        return sum(n != 0 for n in lattice) / len(lattice)
+
+
+    def crystal(self, lattice: np.ndarray) -> float:
+        densities = np.zeros(self.k)
+        for i in range(self.k):
+            sublattice_sites = [site for site, sub in self.sublattices_dict.items() if sub == i]
+            densities[i] = sum(lattice[site] != 0 for site in sublattice_sites) / len(sublattice_sites)
+        return np.std(densities) * ((self.k) / np.sqrt(self.k - 1))
+
+    def run(self, steps: int, equilibration: int, show_movie: Optional[bool] = False, sim_type: str = "old") -> tuple[pd.DataFrame, float]:
+        if show_movie:
+            files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/movies/temp/", "*"))
+            for f in files:
+                if os.path.isfile(f):
+                    os.remove(f)
+
+        if steps <= equilibration:
+            columns = ["density", *self.param]
+            return pd.DataFrame(columns=columns), 0.0
+
+        sample_count = steps - equilibration
+        columns = ["density", *self.param]
+        data = np.zeros((sample_count, len(columns)))
+        loadbar = tqdm(range(steps), desc=f"Running simulation with (L={self.size}, M={self.M}, z={self.z}, p={self.p})", unit="step")
+        start_time = time.perf_counter()
+
+        for step in loadbar:
+            if step >= equilibration:
+                if show_movie:
+                    filename = f"/home/tashfiq/wr_lattice/data/movies/temp/frame_{step-equilibration+1}.png"
+                    draw(self.lattice, self.crystal(self.lattice), filename)
+
+                sample = np.zeros(len(columns))
+                sample[0] = self.density(self.lattice)
+
+                for idx, name in enumerate(self.param, start=1):
+                    if name == "demixed":
+                        sample[idx] = self.demixed(self.lattice)
+                    elif name == "crystal":
+                        sample[idx] = self.crystal(self.lattice)
+                    else:
+                        raise ValueError(f"Unsupported parameter: {name}")
+
+                data[step - equilibration] = sample
+
+            if isinstance(sim_type, str) and sim_type.lower() == "new":
+                self.metropolis_step()
+            else:
+                self.old_metropolis_step()
+            
+
+        elapsed = time.perf_counter() - start_time
+        return pd.DataFrame(data, columns=columns), elapsed
+
+def draw(lattice: List[int], param: float, filename: Optional[str] = None) -> None:
+    import matplotlib.pyplot as plt
+    size = int(np.sqrt(len(lattice)))
+    lattice_array = np.array(lattice).reshape((size, size))
+    plt.imshow(lattice_array, cmap="viridis", interpolation="nearest")
+    plt.title(f"Param: {param:.3f}")
+    if filename:
+        plt.savefig(filename)
+    plt.close()
+
+def autocorr(data: np.ndarray) -> float:
+    from pymbar import timeseries
+    """
+    Calculate the integrated autocorrelation time of a time series.
+
+    Args:
+        data (np.ndarray): The time series data.
+
+    Returns:
+        float: The integrated autocorrelation time.
+    """
+    g = timeseries.statistical_inefficiency(data)
+    return g
