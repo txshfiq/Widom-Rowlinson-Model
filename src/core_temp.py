@@ -54,7 +54,7 @@ def sublattice_locations(size: int, lattice_type: str = "square") -> Dict[int, i
     raise ValueError("Graph is neither 2-colorable nor 3-colorable.")
 
 
-def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator) -> List[int]:
+def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator, init_type: str = "normal") -> List[int]:
     lattice_adjacency_list = adjacency_list(size, lattice_type)
     nodes = [0] * (size * size)
     p = (M * z) / ((M * z) + 1)
@@ -104,6 +104,14 @@ def fast_step(lattice, adjacency_list, indices, M, z):
                         conflict = True
                 if not conflict:
                     lattice[i] = I_trial
+
+def lattice_init_high(size: int, M: int, lattice_type: str, rng: np.random.Generator):
+    lattice_adjacency_list = adjacency_list(size, lattice_type)
+    k = rng.integers(1, M + 1)
+    nodes = [k] * len(lattice_adjacency_list)
+    return nodes
+
+def lattice_init_low()
 
 class LatticeSimulation:
     def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None):

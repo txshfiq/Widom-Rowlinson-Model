@@ -53,32 +53,40 @@ def sublattice_locations(size: int, lattice_type: str = "square") -> Dict[int, i
     raise ValueError("Graph is neither 2-colorable nor 3-colorable.")
 
 
-def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator) -> List[int]:
+def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator, init_type: str) -> List[int]:
     lattice_adjacency_list = adjacency_list(size, lattice_type)
 
     nodes = [0] * len(lattice_adjacency_list)
 
-    p = (M * z) / ((M * z) + 1)
-
-    for i in range(len(nodes)):
-        if rng.random() >= p:
-            continue
-
+    if init_type == "high":
+        return nodes 
+    elif init_type == "low":
         k = rng.integers(1, M + 1)
-        conflict = False
+        nodes = [k] * len(lattice_adjacency_list)
+        return nodes
+    else:
+        p = (M * z) / ((M * z) + 1)
 
-        for index in lattice_adjacency_list[i]:
-            if k != nodes[index] and nodes[index] != 0:
-                conflict = True
-                break
+        for i in range(len(nodes)):
+            if rng.random() >= p:
+                continue
 
-        if not conflict:
-            nodes[i] = k
+            k = rng.integers(1, M + 1)
+            conflict = False
 
-    return nodes
+            for index in lattice_adjacency_list[i]:
+                if k != nodes[index] and nodes[index] != 0:
+                    conflict = True
+                    break
+
+            if not conflict:
+                nodes[i] = k
+
+        return nodes
 
 class LatticeSimulation:
-    def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None):
+    def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None, init_type: Optional[str] = None):
+        self.init_type = init_type
         self.z = z
         self.size = L
         self.M = M
@@ -86,7 +94,7 @@ class LatticeSimulation:
         self.p = p
         self.rng = rng if rng is not None else np.random.default_rng()
         self.adjacency_list = adjacency_list(L, lat)
-        self.lattice = lattice_init(z, L, M, lat, self.rng)
+        self.lattice = lattice_init(z, L, M, lat, self.rng, init_type)
         self.sublattices_dict = sublattice_locations(L, lat)
         self.k = max(self.sublattices_dict.values()) + 1
 

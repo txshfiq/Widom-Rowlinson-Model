@@ -16,7 +16,7 @@ for item in os.listdir(directory):
 
 for M in [2, 3, 4, 5, 6, 7, 8, 9]:
     for z in np.linspace(0.01, 8, 300):
-        sp = {"z": z, "M": M, "lat": "triangular"}
+        sp = {"z": z, "M": M, "lat": "square"}
         job = project.open_job(sp)
         job.init()
         print(job)
