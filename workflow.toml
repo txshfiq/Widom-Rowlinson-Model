@@ -1,10 +1,11 @@
 [workspace]
-path = "/home/tashfiq/wr_lattice/data/workspace/"
+path = "data/workspace/"
 value_file = "signac_statepoint.json"
 
-[default.action.submit_options.greatlakes]
-account = "sglotzer9"
-output_file_path = "/home/tashfiq/wr_lattice/data/results"
+
+[default.action.submit_options.anvil]
+account = "dmr140129"
+output_file_path = "data/results"
 
 [default.action.group]
 split_by_sort_key = true
@@ -43,4 +44,11 @@ name = "sweep"
 command = "python src/sweeper.py -z {/z} -M {/M} -lat {/lat} --action sweep {directory}"
 products = ["counts.txt.in_progress"]
 [action.resources]
-walltime.per_directory = "50:00:00"
+walltime.per_directory = "01:00:00"
+
+[[action]]
+name = "densities"
+command = "python src/densities.py -M {/M} -L {/L} -lat {/lat} --action sweep {directory}"
+products = ["counts.txt.in_progress"]
+[action.resources]
+walltime.per_directory = "12:00:00"

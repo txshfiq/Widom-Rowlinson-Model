@@ -8,7 +8,6 @@ import pandas as pd
 import numpy as np
 from tqdm import tqdm
 import gcol
-from numba import njit, prange
 
 
 def binder_cumulant(data: np.ndarray) -> float:
@@ -54,9 +53,11 @@ def sublattice_locations(size: int, lattice_type: str = "square") -> Dict[int, i
     raise ValueError("Graph is neither 2-colorable nor 3-colorable.")
 
 
-def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator, init_type: str = "normal") -> List[int]:
+def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator) -> List[int]:
     lattice_adjacency_list = adjacency_list(size, lattice_type)
-    nodes = [0] * (size * size)
+
+    nodes = [0] * len(lattice_adjacency_list)
+
     p = (M * z) / ((M * z) + 1)
 
     for i in range(len(nodes)):
@@ -76,58 +77,19 @@ def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.
 
     return nodes
 
-@njit(nogil=True, parallel=True)
-def fast_step(lattice, adjacency_list, indices, M, z):
-# Loop runs in parallel automatically using threads, not processes!
-    for idx in prange(len(indices)):
-        i = indices[idx]
-        I = lattice[i]
-
-        I_trial = np.random.randint(0, M + 1)
-        
-        if I_trial == 0:
-            if I != 0:
-                if np.random.random() < 1/z:
-                    lattice[i] = 0
-        else:
-            if I == 0:
-                conflict = False
-                for adj_idx in adjacency_list[i]:
-                    if I_trial != lattice[adj_idx] and lattice[adj_idx] != 0:
-                        conflict = True
-                if not conflict and np.random.random() < z:
-                    lattice[i] = I_trial
-            else:
-                conflict = False
-                for adj_idx in adjacency_list[i]:
-                    if I_trial != lattice[adj_idx] and lattice[adj_idx] != 0:
-                        conflict = True
-                if not conflict:
-                    lattice[i] = I_trial
-
-def lattice_init_high(size: int, M: int, lattice_type: str, rng: np.random.Generator):
-    lattice_adjacency_list = adjacency_list(size, lattice_type)
-    k = rng.integers(1, M + 1)
-    nodes = [k] * len(lattice_adjacency_list)
-    return nodes
-
-def lattice_init_low()
-
 class LatticeSimulation:
     def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None):
         self.z = z
+        self.z_init = z
         self.size = L
         self.M = M
         self.lattice_type = lat
         self.p = p
         self.rng = rng if rng is not None else np.random.default_rng()
-        self.adjacency_list = np.array(adjacency_list(L, lat))
-        self.lattice = np.array(lattice_init(z, L, M, lat, self.rng))
+        self.adjacency_list = adjacency_list(L, lat)
+        self.lattice = lattice_init(z, L, M, lat, self.rng)
         self.sublattices_dict = sublattice_locations(L, lat)
         self.k = max(self.sublattices_dict.values()) + 1
-
-        self.sublattice_indices = np.array([[k for k, v in self.sublattices_dict.items() if v == j] for j in range(self.k)])
-        
 
         if param is None:
             param = ["crystal", "demixed"]
@@ -136,6 +98,13 @@ class LatticeSimulation:
             self.param = list(param)
         else:
             self.param = [str(param)]
+
+    def graph_details(self):
+        N = len(self.adjacency_list)
+        L = (np.sqrt(N))
+        
+        print(f"Number of nodes: {N}")
+        print(f"Effective Lattice dimensions: {L} x {L}")
 
     def cluster_finder(self, start_node: int) -> List[int]:
         visited = [False] * len(self.lattice)
@@ -157,13 +126,6 @@ class LatticeSimulation:
 
     def bernoulli(self, p) -> bool:
         return self.rng.random() < p
-
-    def old_step(self):
-        for j in range(self.k):
-            indices = self.sublattice_indices[j]
-            initial_seed = self.rng.integers(0, 2**32 - 1)
-            np.random.seed(initial_seed)
-            fast_step(self.lattice, self.adjacency_list, indices, self.M, self.z)
 
     def old_metropolis_step(self) -> None:
         nodes = self.lattice
@@ -253,7 +215,7 @@ class LatticeSimulation:
             densities[i] = sum(lattice[site] != 0 for site in sublattice_sites) / len(sublattice_sites)
         return np.std(densities) * ((self.k) / np.sqrt(self.k - 1))
 
-    def run(self, steps: int, equilibration: int, show_movie: Optional[bool] = False) -> tuple[pd.DataFrame, float]:
+    def run(self, steps: int, equilibration: int, show_movie: Optional[bool] = False, sim_type: str = "old") -> tuple[pd.DataFrame, float]:
         if show_movie:
             files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/movies/temp/", "*"))
             for f in files:
@@ -289,10 +251,71 @@ class LatticeSimulation:
 
                 data[step - equilibration] = sample
 
-            self.old_step()
+            if isinstance(sim_type, str) and sim_type.lower() == "new":
+                self.metropolis_step()
+            else:
+                self.old_metropolis_step()
+            
 
         elapsed = time.perf_counter() - start_time
         return pd.DataFrame(data, columns=columns), elapsed
+
+    def run_increment(self, equilibration: int, show_movie: Optional[bool] = False, sim_type: str = "old", z_step: float = 0.1, steps: int = 1) -> tuple[pd.DataFrame, float]:
+        if z_step <= 0:
+            raise ValueError("Step value must be greater than or equal to 0")
+
+        if show_movie:
+            files = glob.glob(os.path.join("../data/movies/temp/", "*"))
+            for f in files:
+                if os.path.isfile(f):
+                    os.remove(f)
+
+
+        z_1 = np.arange(self.z_init, 15+z_step, z_step, dtype=float)
+        z_2 = z_1[::-1][1:]
+
+        z_values = np.concatenate((z_1, z_2))
+
+        z_values = z_values[z_values > 0]
+        if len(z_values) == 0:
+            raise ValueError("No valid z values are available from z_init")
+
+
+        density_final = {}
+        density_all = []
+        loadbar = tqdm(enumerate(z_values), total=len(z_values), desc=f"Running simulation with (L={self.size}, M={self.M}, z={self.z_init}, p={self.p})", unit="step")
+        start_time = time.perf_counter()
+
+        for step, z in loadbar:
+            self.z = z
+            for _ in range(equilibration):
+                if isinstance(sim_type, str) and sim_type.lower() == "new":
+                    self.metropolis_step()
+                else:
+                    self.old_metropolis_step()
+                density_all.append(self.density(self.lattice))
+
+            d = np.zeros(steps)
+            for i in range(steps):
+                if isinstance(sim_type, str) and sim_type.lower() == "new":
+                    self.metropolis_step()
+                else:
+                    self.old_metropolis_step()
+                density_all.append(self.density(self.lattice))
+                d[i] = self.density(self.lattice)
+
+            if z in density_final:
+                density_final[z] = (density_final[z], d.mean())
+            else:
+                density_final[z] = d.mean()
+
+
+            if show_movie:
+                filename = f"../data/movies/temp/frame_{step+1}.png"
+                draw(self.lattice, self.crystal(self.lattice), filename)
+
+        elapsed = time.perf_counter() - start_time
+        return density_final, density_all, elapsed
 
 def draw(lattice: List[int], param: float, filename: Optional[str] = None) -> None:
     import matplotlib.pyplot as plt
@@ -316,5 +339,4 @@ def autocorr(data: np.ndarray) -> float:
         float: The integrated autocorrelation time.
     """
     g = timeseries.statistical_inefficiency(data)
-    tau_int = (g - 1.0) / 2.0
-    return tau_int
+    return g

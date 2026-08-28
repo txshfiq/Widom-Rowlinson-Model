@@ -5,9 +5,9 @@ import os
 import shutil
 import glob
 
-project = signac.init_project("/home/tashfiq/wr_lattice/data")
+project = signac.init_project("data/")
 
-directory = "/home/tashfiq/wr_lattice/data/workspace"
+directory = "data/workspace"
 
 for item in os.listdir(directory):
     item_path = os.path.join(directory, item)
@@ -15,19 +15,19 @@ for item in os.listdir(directory):
         shutil.rmtree(item_path)
 
 for M in [2, 3, 4, 5, 6, 7, 8, 9]:
-    for z in np.linspace(0.01, 8, 300):
+    for z in np.linspace(0.01, 8, 5):
         sp = {"z": z, "M": M, "lat": "square"}
         job = project.open_job(sp)
         job.init()
         print(job)
 
 
-files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/sampling/sweeping/", "*"))
+files = glob.glob(os.path.join("data/sampling/sweeping/", "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)
 
-files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/results/", "*"))
+files = glob.glob(os.path.join("data/results/", "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)

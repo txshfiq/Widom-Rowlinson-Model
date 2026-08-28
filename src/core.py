@@ -3,7 +3,7 @@ import os
 import glob
 import time
 from typing import Dict, List, Optional
-from lattice import adjacency_list, lattice_graph
+from lattice.arch_lattices import gen_lattice
 import pandas as pd
 import numpy as np
 from tqdm import tqdm
@@ -36,66 +36,48 @@ def susceptibility(data: np.ndarray, M: int, L: int, parameter: str) -> float:
     gamma = crit["gamma"]
     return np.var(data) * (L ** (gamma / nu))
 
-
-def sublattice_locations(size: int, lattice_type: str = "square") -> Dict[int, int]:
-    G = lattice_graph(size, lattice_type)
-
-    try:
-        return gcol.node_k_coloring(G, k=2)
-    except ValueError:
-        pass
-
-    try:
-        return gcol.node_k_coloring(G, k=3)
-    except ValueError:
-        pass
-
-    raise ValueError("Graph is neither 2-colorable nor 3-colorable.")
-
-
-def lattice_init(z: float, size: int, M: int, lattice_type: str, rng: np.random.Generator, init_type: str) -> List[int]:
-    lattice_adjacency_list = adjacency_list(size, lattice_type)
-
+def lattice_init(z: float, lattice_adjacency_list, M: int, rng: np.random.Generator) -> List[int]:
     nodes = [0] * len(lattice_adjacency_list)
 
-    if init_type == "high":
-        return nodes 
-    elif init_type == "low":
+    p = (M * z) / ((M * z) + 1)
+
+    for i in range(len(nodes)):
+        if rng.random() >= p:
+            continue
+
         k = rng.integers(1, M + 1)
-        nodes = [k] * len(lattice_adjacency_list)
-        return nodes
-    else:
-        p = (M * z) / ((M * z) + 1)
+        conflict = False
 
-        for i in range(len(nodes)):
-            if rng.random() >= p:
-                continue
+        for index in lattice_adjacency_list[i]:
+            if k != nodes[index] and nodes[index] != 0:
+                conflict = True
+                break
 
-            k = rng.integers(1, M + 1)
-            conflict = False
+        if not conflict:
+            nodes[i] = k
 
-            for index in lattice_adjacency_list[i]:
-                if k != nodes[index] and nodes[index] != 0:
-                    conflict = True
-                    break
-
-            if not conflict:
-                nodes[i] = k
-
-        return nodes
+    return nodes
 
 class LatticeSimulation:
-    def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None, init_type: Optional[str] = None):
-        self.init_type = init_type
+    def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None):
         self.z = z
+        self.z_init = z
         self.size = L
         self.M = M
         self.lattice_type = lat
         self.p = p
         self.rng = rng if rng is not None else np.random.default_rng()
-        self.adjacency_list = adjacency_list(L, lat)
-        self.lattice = lattice_init(z, L, M, lat, self.rng, init_type)
-        self.sublattices_dict = sublattice_locations(L, lat)
+        lattice = gen_lattice(lat, [L, L], True)
+        self.adjacency_list = lattice.adjacency_list()
+        self.lattice = lattice_init(z, self.adjacency_list, M, self.rng)
+        try:
+            self.sublattices_dict = gcol.node_k_coloring(
+                lattice.to_networkx(), k=2, opt_alg=4, it_limit=50000
+            )
+        except ValueError:
+            self.sublattices_dict = gcol.node_k_coloring(
+                lattice.to_networkx(), k=3, opt_alg=4, it_limit=50000
+            )
         self.k = max(self.sublattices_dict.values()) + 1
 
         if param is None:
@@ -266,6 +248,63 @@ class LatticeSimulation:
 
         elapsed = time.perf_counter() - start_time
         return pd.DataFrame(data, columns=columns), elapsed
+
+    def run_increment(self, equilibration: int, show_movie: Optional[bool] = False, sim_type: str = "old", z_step: float = 0.1, steps: int = 1) -> tuple[pd.DataFrame, float]:
+        if z_step <= 0:
+            raise ValueError("Step value must be greater than or equal to 0")
+
+        if show_movie:
+            files = glob.glob(os.path.join("../data/movies/temp/", "*"))
+            for f in files:
+                if os.path.isfile(f):
+                    os.remove(f)
+
+
+        z_1 = np.arange(self.z_init, 25+z_step, z_step, dtype=float)
+        z_2 = z_1[::-1][1:]
+
+        z_values = np.concatenate((z_1, z_2))
+
+        z_values = z_values[z_values > 0]
+        if len(z_values) == 0:
+            raise ValueError("No valid z values are available from z_init")
+
+
+        density_final = {}
+        density_all = []
+        loadbar = tqdm(enumerate(z_values), total=len(z_values), desc=f"Running simulation with (L={self.size}, M={self.M}, z={self.z_init}, p={self.p})", unit="step")
+        start_time = time.perf_counter()
+
+        for step, z in loadbar:
+            self.z = z
+            for _ in range(equilibration):
+                if isinstance(sim_type, str) and sim_type.lower() == "new":
+                    self.metropolis_step()
+                else:
+                    self.old_metropolis_step()
+                density_all.append(self.density(self.lattice))
+
+            d = np.zeros(steps)
+            for i in range(steps):
+                if isinstance(sim_type, str) and sim_type.lower() == "new":
+                    self.metropolis_step()
+                else:
+                    self.old_metropolis_step()
+                density_all.append(self.density(self.lattice))
+                d[i] = self.density(self.lattice)
+
+            if z in density_final:
+                density_final[z] = (density_final[z], d.mean())
+            else:
+                density_final[z] = d.mean()
+
+
+            if show_movie:
+                filename = f"../data/movies/temp/frame_{step+1}.png"
+                draw(self.lattice, self.crystal(self.lattice), filename)
+
+        elapsed = time.perf_counter() - start_time
+        return density_final, density_all, elapsed
 
 def draw(lattice: List[int], param: float, filename: Optional[str] = None) -> None:
     import matplotlib.pyplot as plt
