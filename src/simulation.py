@@ -1,6 +1,5 @@
 import argparse
 import numpy as np
-import signac
 
 from core import LatticeSimulation, binder_cumulant, susceptibility
 
@@ -41,37 +40,31 @@ if __name__ == "__main__":
     parser.add_argument(
         "--str2", "-param",
         type=str,
-        required=False,
-        help="Order Parameter to measure (crystal, demixed)"
+        required=True,
+        help="Type of parameter to measure"
     )
+
     parser.add_argument('--action', required=True)
     parser.add_argument('directories', nargs='+')
 
     args = parser.parse_args()
 
-    project = signac.get_project("/home/tashfiq/wr_lattice/data/workspace")
-
     L = args.num3
     M = args.num2
     z = args.num1
     lat = args.str1
-    run = args.num4
     param = args.str2
+    run = args.num4
 
     rng = np.random.Generator(np.random.Philox(run))
 
     WR = LatticeSimulation(z, L, M, lat, p=0.8, rng=rng, param=param)
-    trajectory, elapsed = WR.run(steps=1500000, equilibration=500000)
+    trajectory, elapsed = WR.run(steps=1000000, equilibration=200000)
     z_str = f"{z:.3f}".replace('.', '-')
-
-    if param is None:
-        filename = f"data/sampling/all_L{L}_M{M}_z{z_str}_{lat}_run{run}.csv"
-        trajectory.to_csv(filename, index=False)
-    else:
-        filename = f"data/sampling/detailed/{param}_L{L}_M{M}_z{z_str}_{lat}_run{run}.npy"
-        U_L = binder_cumulant(trajectory[param].to_numpy())
-        s = susceptibility(trajectory[param].to_numpy(), M, L, param)
-        rho = np.mean(trajectory["density"].to_numpy())
-        np.save(filename, np.array([U_L, s, rho, elapsed]))
+    
+    filename = f"data/sampling/{param}_L{L}_M{M}_z{z_str}_{lat}_run{run}.npy"
+    U_L = binder_cumulant(trajectory[param].to_numpy())
+    s = susceptibility(trajectory[param].to_numpy(), M, L, param)
+    np.save(filename, np.array([U_L, s, elapsed]))
 
     

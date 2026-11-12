@@ -14,9 +14,9 @@ for item in os.listdir(directory):
     if os.path.isdir(item_path):
         shutil.rmtree(item_path)
 
-for M in [2, 3, 4, 5, 6, 7, 8, 9]:
-    for z in np.linspace(0.01, 8, 5):
-        sp = {"z": z, "M": M, "lat": "square"}
+for M in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]:
+    for z in np.linspace(0.01, 14, 240):
+        sp = {"z": z, "M": M, "lat": "bathroom", "L": 24}
         job = project.open_job(sp)
         job.init()
         print(job)

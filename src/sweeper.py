@@ -1,6 +1,5 @@
 import argparse
 import numpy as np
-import signac
 
 from core import LatticeSimulation, autocorr
 
@@ -27,6 +26,12 @@ if __name__ == "__main__":
         required=True,
         help="Type of Lattice"
     )
+    parser.add_argument(
+        "--num3", "-L",
+        type=int,
+        required=True,
+        help="Size of Lattice"
+    )
 
     parser.add_argument('--action', required=True)
     parser.add_argument('directories', nargs='+')
@@ -37,7 +42,7 @@ if __name__ == "__main__":
     M = args.num2
     z = args.num1
     lat = args.str1
-    L = 30
+    L = args.num3
 
     z_str = f"{z:.3f}".replace(".", "-")
 
@@ -46,14 +51,15 @@ if __name__ == "__main__":
 
     rng = np.random.Generator(np.random.Philox(seed))
 
-    WR = LatticeSimulation(z, L, M, lat, p=0.75, rng=rng)
+    WR = LatticeSimulation(z, L, M, lat, p=0.75, rng=rng, param="crystal")
     trajectory, elapsed = WR.run(steps=1500000, equilibration=500000, sim_type="old")
+    # trajectory, elapsed = WR.run(steps=100, equilibration=5, sim_type="old")
 
-    var_demixed = np.var(trajectory["demixed"].values)
     var_crystal = np.var(trajectory["crystal"].values)
-    autocorr_de = autocorr(trajectory["demixed"].values)
+    # autocorr_de = autocorr(trajectory["demixed"].values)
     autocorr_cr = autocorr(trajectory["crystal"].values)
-  
+    mean_crystal = np.mean(trajectory["crystal"].values)
+
 
     filename = f"data/sampling/sweeping/M{M}_z{z_str}_lat-{lat}.npy"
-    np.save(filename, np.array([var_demixed, var_crystal, elapsed, autocorr_cr, autocorr_de]))
+    np.save(filename, np.array([var_crystal, autocorr_cr, mean_crystal, elapsed]))

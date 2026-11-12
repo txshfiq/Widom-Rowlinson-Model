@@ -5,9 +5,9 @@ import os
 import shutil
 import glob
 
-project = signac.init_project("/home/tashfiq/wr_lattice/data")
+project = signac.init_project("/home/x-tbashar/wr_lattice/data")
 
-directory = "/home/tashfiq/wr_lattice/data/workspace"
+directory = "/home/x-tbashar/wr_lattice/data/workspace"
 
 for item in os.listdir(directory):
     item_path = os.path.join(directory, item)
@@ -15,12 +15,12 @@ for item in os.listdir(directory):
         shutil.rmtree(item_path)
 
 
-arr = [30, 36, 42, 48, 52]
+arr = [15, 30, 45, 60, 75]
 
-z_vals = np.round(np.linspace(1.9, 2.1, 8), 3)
+z_vals = np.round(np.linspace(1.7-0.2, 1.7+0.2, 10), 3)
 
-M_vals = [10]
-R = 50
+M_vals = [5]
+R = 20
 
 
 for L in arr:
@@ -32,13 +32,12 @@ for L in arr:
                 print(job)
 
 
-for str in ["crystal", "density", "demixed"]:
-        files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/sampling/" + str, "*"))
-        for f in files:
-            if os.path.isfile(f): 
-                os.remove(f)
+files = glob.glob(os.path.join("/home/x-tbashar/wr_lattice/data/sampling/", "*"))
+for f in files:
+    if os.path.isfile(f): 
+        os.remove(f)
 
-files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/results/", "*"))
+files = glob.glob(os.path.join("/home/x-tbashar/wr_lattice/data/results/", "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)

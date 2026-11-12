@@ -1,13 +1,15 @@
 from collections import deque
-import os
-import glob
 import time
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Union
 from lattice.arch_lattices import gen_lattice
+from lattice.lattice_movie import plot_network_movie
+from lattice.lattice_display import plot_network
 import pandas as pd
 import numpy as np
 from tqdm import tqdm
 import gcol
+import glob
+import os
 
 
 def binder_cumulant(data: np.ndarray) -> float:
@@ -58,6 +60,15 @@ def lattice_init(z: float, lattice_adjacency_list, M: int, rng: np.random.Genera
 
     return nodes
 
+def lattice_perfect_crystal(lattice_adjacency_list, sublattice_dict, M: int, rng: np.random.Generator) -> List[int]:
+    nodes = [0] * len(lattice_adjacency_list)
+    for i in range(len(nodes)):
+        if sublattice_dict[i] == 0:
+            nodes[i] = rng.integers(1, M + 1)
+        else:
+            nodes[i] = 0
+    return nodes
+
 class LatticeSimulation:
     def __init__(self, z: float, L: int, M: int, lat: str = "square", p: float = 0.8, rng: Optional[np.random.Generator] = None, param: Optional[List[str]] = None):
         self.z = z
@@ -69,7 +80,7 @@ class LatticeSimulation:
         self.rng = rng if rng is not None else np.random.default_rng()
         lattice = gen_lattice(lat, [L, L], True)
         self.adjacency_list = lattice.adjacency_list()
-        self.lattice = lattice_init(z, self.adjacency_list, M, self.rng)
+    
         try:
             self.sublattices_dict = gcol.node_k_coloring(
                 lattice.to_networkx(), k=2, opt_alg=4, it_limit=50000
@@ -79,6 +90,9 @@ class LatticeSimulation:
                 lattice.to_networkx(), k=3, opt_alg=4, it_limit=50000
             )
         self.k = max(self.sublattices_dict.values()) + 1
+        # self.lattice = lattice_perfect_crystal(self.adjacency_list, self.sublattices_dict, M, self.rng)
+        self.lattice = lattice_init(z, self.adjacency_list, M, self.rng)
+
 
         if param is None:
             param = ["crystal", "demixed"]
@@ -204,29 +218,26 @@ class LatticeSimulation:
             densities[i] = sum(lattice[site] != 0 for site in sublattice_sites) / len(sublattice_sites)
         return np.std(densities) * ((self.k) / np.sqrt(self.k - 1))
 
-    def run(self, steps: int, equilibration: int, show_movie: Optional[bool] = False, sim_type: str = "old") -> tuple[pd.DataFrame, float]:
-        if show_movie:
-            files = glob.glob(os.path.join("/home/tashfiq/wr_lattice/data/movies/temp/", "*"))
-            for f in files:
-                if os.path.isfile(f):
-                    os.remove(f)
-
+    def run(self, steps: int, equilibration: int, sim_type: str = "old", save_states: bool = False) -> Union[tuple[pd.DataFrame, float], tuple[pd.DataFrame, float, np.ndarray]]:
         if steps <= equilibration:
             columns = ["density", *self.param]
-            return pd.DataFrame(columns=columns), 0.0
+            result = (pd.DataFrame(columns=columns), 0.0)
+            if save_states:
+                return (*result, np.zeros((steps, len(self.lattice)), dtype=int))
+            return result
 
         sample_count = steps - equilibration
         columns = ["density", *self.param]
         data = np.zeros((sample_count, len(columns)))
+        states = np.zeros((steps, len(self.lattice)), dtype=int) if save_states else None
         loadbar = tqdm(range(steps), desc=f"Running simulation with (L={self.size}, M={self.M}, z={self.z}, p={self.p})", unit="step")
         start_time = time.perf_counter()
 
         for step in loadbar:
-            if step >= equilibration:
-                if show_movie:
-                    filename = f"/home/tashfiq/wr_lattice/data/movies/temp/frame_{step-equilibration+1}.png"
-                    draw(self.lattice, self.crystal(self.lattice), filename)
+            if states is not None:
+                states[step] = self.lattice
 
+            if step >= equilibration:
                 sample = np.zeros(len(columns))
                 sample[0] = self.density(self.lattice)
 
@@ -244,21 +255,16 @@ class LatticeSimulation:
                 self.metropolis_step()
             else:
                 self.old_metropolis_step()
-            
 
         elapsed = time.perf_counter() - start_time
-        return pd.DataFrame(data, columns=columns), elapsed
+        result = (pd.DataFrame(data, columns=columns), elapsed)
+        if states is not None:
+            return (*result, states)
+        return result
 
-    def run_increment(self, equilibration: int, show_movie: Optional[bool] = False, sim_type: str = "old", z_step: float = 0.1, steps: int = 1) -> tuple[pd.DataFrame, float]:
+    def run_increment(self, equilibration: int, sim_type: str = "old", z_step: float = 0.1, steps: int = 1) -> tuple[pd.DataFrame, float]:
         if z_step <= 0:
             raise ValueError("Step value must be greater than or equal to 0")
-
-        if show_movie:
-            files = glob.glob(os.path.join("../data/movies/temp/", "*"))
-            for f in files:
-                if os.path.isfile(f):
-                    os.remove(f)
-
 
         z_1 = np.arange(self.z_init, 25+z_step, z_step, dtype=float)
         z_2 = z_1[::-1][1:]
@@ -268,7 +274,6 @@ class LatticeSimulation:
         z_values = z_values[z_values > 0]
         if len(z_values) == 0:
             raise ValueError("No valid z values are available from z_init")
-
 
         density_final = {}
         density_all = []
@@ -297,24 +302,42 @@ class LatticeSimulation:
                 density_final[z] = (density_final[z], d.mean())
             else:
                 density_final[z] = d.mean()
-
-
-            if show_movie:
-                filename = f"../data/movies/temp/frame_{step+1}.png"
-                draw(self.lattice, self.crystal(self.lattice), filename)
-
+    
         elapsed = time.perf_counter() - start_time
         return density_final, density_all, elapsed
 
-def draw(lattice: List[int], param: float, filename: Optional[str] = None) -> None:
-    import matplotlib.pyplot as plt
-    size = int(np.sqrt(len(lattice)))
-    lattice_array = np.array(lattice).reshape((size, size))
-    plt.imshow(lattice_array, cmap="viridis", interpolation="nearest")
-    plt.title(f"Param: {param:.3f}")
-    if filename:
-        plt.savefig(filename)
-    plt.close()
+    def show_movie(self, states: np.ndarray, skip: int = 10) -> None:
+
+        files = glob.glob(os.path.join("/home/x-tbashar/wr_lattice/data/movies", "*"))
+        for f in files:
+            if os.path.isfile(f): 
+                os.remove(f)
+
+        lattice_graph = gen_lattice(self.lattice_type, [self.size, self.size], False)
+
+        graph = lattice_graph.to_networkx()  
+
+        plot_network_movie(graph, lattice_graph.positions, states, self.lattice_type, self.M, self.z, self.size, skip=skip)
+
+        from pathlib import Path
+        import imageio.v2 as imageio
+
+        folder = Path("/home/x-tbashar/wr_lattice/data/movies")
+        output = "movie.mp4"
+        fps = 20
+
+        files = sorted(folder.glob("*.png"))
+
+        with imageio.get_writer(output, fps=fps, codec="libx264") as writer:
+            for file in files:
+                writer.append_data(imageio.imread(file))
+
+        print(f"Created {output} from {len(files)} images.")
+    
+    def show_state(self, state: np.ndarray) -> None:
+        lattice_graph = gen_lattice(self.lattice_type, [self.size, self.size], False)
+        graph = lattice_graph.to_networkx()  
+        plot_network(graph, lattice_graph.positions, state, self.lattice_type)
 
 def autocorr(data: np.ndarray) -> float:
     from pymbar import timeseries

@@ -1,10 +1,7 @@
 from netket.graph import Lattice
 import networkx as nx
-import arch_lattices
-import os
 import plotly.graph_objects as go
 import numpy as np
-import argparse
 import matplotlib.pyplot as plt
 
 def plot_network(G, pos, nodes, lat):
