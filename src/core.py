@@ -31,12 +31,7 @@ def critical_exponent(M: int, parameter: str):
 
 
 def susceptibility(data: np.ndarray, M: int, L: int, parameter: str) -> float:
-    crit = critical_exponent(M, parameter)
-    if crit is None:
-        return np.var(data)
-    nu = crit["nu"]
-    gamma = crit["gamma"]
-    return np.var(data) * (L ** (gamma / nu))
+    return np.var(data) * (L ** 2)
 
 def lattice_init(z: float, lattice_adjacency_list, M: int, rng: np.random.Generator) -> List[int]:
     nodes = [0] * len(lattice_adjacency_list)

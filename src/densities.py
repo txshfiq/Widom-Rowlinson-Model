@@ -1,28 +1,44 @@
 import argparse
+from pathlib import Path
+
 import numpy as np
-import matplotlib.pyplot as plt
 
 from core import LatticeSimulation
 
 
+def create_density_output_path(lat: str, M: int, run: int) -> Path:
+    output_dir = (
+        Path(__file__).resolve().parent.parent
+        / "data"
+        / "freeEnergy"
+        / lat
+        / f"M{M}"
+    )
+    output_dir.mkdir(parents=True, exist_ok=True)
+    return output_dir / f"run_{run}.npz"
+
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
-    
+
     parser.add_argument(
         "--num2", "-M",
         type=int,
         required=True,
         help="Number of species in system"
     )
-
     parser.add_argument(
         "--num3", "-L",
         type=int,
         required=True,
-        help="Number of unit cells"
+        help="Size of lattice (L x L)"
     )
-
+    parser.add_argument(
+        "--num4", "-run",
+        type=int,
+        required=True,
+        help="Run number"
+    )
     parser.add_argument(
         "--str1", "-lat",
         type=str,
@@ -30,30 +46,31 @@ if __name__ == "__main__":
         help="Type of Lattice"
     )
 
-
     parser.add_argument('--action', required=True)
     parser.add_argument('directories', nargs='+')
 
     args = parser.parse_args()
 
-
+    L = args.num3
     M = args.num2
     lat = args.str1
-    L = args.num3
+    run = args.num4
 
 
-    low_seed = M
-    print("Low Seed:", low_seed)
+    seed = M + run
+    print("Seed:", seed)
 
-    WR = LatticeSimulation(0, L, M, lat, p=0.75, rng=np.random.Generator(np.random.Philox(low_seed)))
+    rng = np.random.Generator(np.random.Philox(seed))
+
+    WR = LatticeSimulation(0, L, M, lat, p=0.75, rng=rng)
     d, _ ,_ = WR.run_increment(
                                                                 equilibration=30000,
                                                                 steps=10000,
-                                                                z_step=0.3,
+                                                                z_step=0.1,
                                                             
                                                             )
 
-    filename = f"src/tests/density/{lat}/M{M}.npz"
+    filename = create_density_output_path(lat, M, run)
 
     y1 = []
     y2 = []

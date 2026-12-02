@@ -1,4 +1,4 @@
-from collections import deque
+from collections import deque, defaultdict
 import time
 from typing import Dict, List, Optional, Union
 from lattice.arch_lattices import gen_lattice
@@ -10,6 +10,7 @@ from tqdm import tqdm
 import gcol
 import glob
 import os
+import networkx as nx
 
 
 def binder_cumulant(data: np.ndarray) -> float:
@@ -338,6 +339,113 @@ class LatticeSimulation:
         lattice_graph = gen_lattice(self.lattice_type, [self.size, self.size], False)
         graph = lattice_graph.to_networkx()  
         plot_network(graph, lattice_graph.positions, state, self.lattice_type)
+
+    def corr_func_new(self):
+        import matplotlib.pyplot as plt
+        occ = (np.array(self.lattice) != 0).astype(int)
+
+        matrix = dist_matrix(self.adjacency_list)
+
+        
+        G = defaultdict(list)
+        for i in np.flatnonzero(occ):
+            g = defaultdict(list)
+            for j in range(len(occ)):
+                dist = matrix[i][j]
+                if (i != j and self.sublattices_dict[i] == self.sublattices_dict[j]):
+                    g[dist].append(occ[j])
+            for dist, values in g.items():
+                G[dist].append(np.mean(values))
+
+        for dist, values in G.items():
+            G[dist] = np.mean(values)
+            
+
+        distances = sorted(G.keys())
+        correlations = [G[d] for d in distances]
+
+        plt.figure(figsize=(8, 6))
+        plt.plot(distances, correlations, marker='o')
+        plt.title(f"Correlation Function (L={self.size}, M={self.M}, z={self.z})")
+        plt.xlabel("Distance r")
+        plt.ylabel("Average Occupancy")
+        plt.grid()
+        plt.show()     
+
+
+
+
+            
+
+
+
+    
+    def corr_func(self, R: int):
+        import matplotlib.pyplot as plt
+        occ = (np.array(self.lattice) != 0).astype(int)
+
+        corr_func = {}
+
+        for r in range(1, R):
+            corr_r = []
+
+            for i in range(len(self.adjacency_list)):
+
+                original = occ[i]
+                visited = {i}
+                queue = deque([(i, 0)])
+                neighbors = []
+
+                while queue:
+                    node, dist = queue.popleft()
+
+                    if dist == 0:
+                        '''
+                        if self.sublattices_dict[node] == self.sublattices_dict[i]:
+                            neighbors.append(int(occ[node] == original))
+                        '''
+                        neighbors.append(int(occ[node] == original))
+                        continue
+
+                    for nxt in self.adjacency_list[node]:
+                        if nxt not in visited:
+                            visited.add(nxt)
+                            queue.append((nxt, dist + 1))
+
+                if neighbors:
+                    corr_r.extend(neighbors)
+
+            corr_func[r] = np.mean(corr_r)
+
+        print(corr_func)
+
+        plt.figure(figsize=(8, 6))
+        plt.plot(list(corr_func.keys()), list(corr_func.values()), marker='o')
+        plt.title(f"Correlation Function for Lattice (L={self.size}, M={self.M}, z={self.z}")
+        plt.xlabel("Distance r")
+        plt.ylabel("Correlation Function C(r)")
+        plt.grid()
+        plt.show()
+
+
+
+def dist_matrix(adj):
+    n = len(adj)
+    # Initialize distance matrix with -1 (unreachable)
+    dist = [[-1] * n for _ in range(n)]
+    
+    for start in range(n):
+        dist[start][start] = 0
+        queue = deque([start])
+        
+        while queue:
+            curr = queue.popleft()
+            for neighbor in adj[curr]:
+                if dist[start][neighbor] == -1:
+                    dist[start][neighbor] = dist[start][curr] + 1
+                    queue.append(neighbor)
+                    
+    return dist
 
 def autocorr(data: np.ndarray) -> float:
     from pymbar import timeseries

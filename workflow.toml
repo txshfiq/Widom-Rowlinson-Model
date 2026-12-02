@@ -48,7 +48,7 @@ walltime.per_directory = "6:00:00"
 
 [[action]]
 name = "densities"
-command = "python src/densities.py -M {/M} -L {/L} -lat {/lat} --action sweep {directory}"
+command = "python src/densities.py -M {/M} -L {/L} -lat {/lat} -run {/run} --action sweep {directory}"
 products = ["counts.txt.in_progress"]
 [action.resources]
-walltime.per_directory = "12:00:00"
+walltime.per_directory = "7:00:00"

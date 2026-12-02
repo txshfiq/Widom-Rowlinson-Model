@@ -15,19 +15,19 @@ for item in os.listdir(directory):
         shutil.rmtree(item_path)
 
 
-arr = [15, 30, 45, 60, 75]
+arr = [15, 21, 27, 33, 39]
 
-z_vals = np.round(np.linspace(1.7-0.2, 1.7+0.2, 10), 3)
+z_vals = np.round(np.linspace(0.75, 1.25, 50), 3)
 
-M_vals = [5]
-R = 20
+M_vals = [30]
+R = 10
 
 
 for L in arr:
     for z in z_vals:
         for M in M_vals:
             for r in range(1, R+1): 
-                sp = {"z": float(z), "M": M, "L": L, "lat": "triangular", "run": r, "param": "demixed"}
+                sp = {"z": float(z), "M": M, "L": L, "lat": "triangular", "run": r, "param": "crystal"}
                 job = project.open_job(sp).init()
                 print(job)
 

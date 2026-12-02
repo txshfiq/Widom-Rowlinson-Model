@@ -1,4 +1,6 @@
 import argparse
+from pathlib import Path
+
 import numpy as np
 
 from core import LatticeSimulation, binder_cumulant, susceptibility
@@ -56,15 +58,16 @@ if __name__ == "__main__":
     param = args.str2
     run = args.num4
 
+
+
     rng = np.random.Generator(np.random.Philox(run))
 
+  
     WR = LatticeSimulation(z, L, M, lat, p=0.8, rng=rng, param=param)
-    trajectory, elapsed = WR.run(steps=1000000, equilibration=200000)
+    trajectory, elapsed = WR.run(steps=1000000, equilibration=250000, sim_type="old")
     z_str = f"{z:.3f}".replace('.', '-')
     
     filename = f"data/sampling/{param}_L{L}_M{M}_z{z_str}_{lat}_run{run}.npy"
     U_L = binder_cumulant(trajectory[param].to_numpy())
     s = susceptibility(trajectory[param].to_numpy(), M, L, param)
     np.save(filename, np.array([U_L, s, elapsed]))
-
-    
