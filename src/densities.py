@@ -66,8 +66,8 @@ if __name__ == "__main__":
     d, _ ,_ = WR.run_increment(
                                                                 equilibration=30000,
                                                                 steps=10000,
-                                                                z_step=0.1,
-                                                            
+                                                                z_step=0.4,
+                                                                z_max=50,
                                                             )
 
     filename = create_density_output_path(lat, M, run)

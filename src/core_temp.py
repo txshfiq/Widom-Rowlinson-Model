@@ -81,6 +81,7 @@ class LatticeSimulation:
         self.rng = rng if rng is not None else np.random.default_rng()
         lattice = gen_lattice(lat, [L, L], True)
         self.adjacency_list = lattice.adjacency_list()
+        
     
         try:
             self.sublattices_dict = gcol.node_k_coloring(
@@ -92,7 +93,23 @@ class LatticeSimulation:
             )
         self.k = max(self.sublattices_dict.values()) + 1
         # self.lattice = lattice_perfect_crystal(self.adjacency_list, self.sublattices_dict, M, self.rng)
-        self.lattice = lattice_init(z, self.adjacency_list, M, self.rng)
+        self.lattice = np.array(lattice_init(z, self.adjacency_list, M, self.rng))
+
+        self.sublattices = {
+            sub: np.array(
+                [i for i, s in self.sublattices_dict.items() if s == sub],
+                dtype=np.intp
+            )
+            for sub in set(self.sublattices_dict.values())
+        }
+
+        self.sub_adjacency = {
+            sub: np.array(
+                [self.adjacency_list[i] for i in indices],
+                dtype=np.intp
+            )
+            for sub, indices in self.sublattices.items()
+        }
 
 
         if param is None:
@@ -132,38 +149,49 @@ class LatticeSimulation:
         return self.rng.random() < p
 
     def old_metropolis_step(self) -> None:
-        nodes = self.lattice
-        for i in range(len(nodes)):
-            I = nodes[i]
-            I_trial = self.rng.integers(0, self.M+1)
 
-            if I_trial == 0:
-                if I != 0:
-                    X = self.rng.random()
-                    if X < 1/self.z:
-                        nodes[i] = 0
-                    else:
-                        continue
-                else:
-                    continue
-            elif I_trial != 0:
-                if I == 0:
-                    X = self.rng.random()
-                    conflict = False
-                    for index in self.adjacency_list[i]:
-                        if I_trial != nodes[index] and nodes[index] != 0:
-                            conflict = True
-                            continue
-                    if not conflict and X < self.z:
-                        nodes[i] = I_trial
-                else:
-                    conflict = False
-                    for index in self.adjacency_list[i]:
-                        if I_trial != nodes[index] and nodes[index] != 0:
-                            conflict = True
-                            continue
-                    if not conflict:
-                        nodes[i] = I_trial
+        nodes = self.lattice
+
+        for sub, indices in self.sublattices.items():
+
+            I = nodes[indices]
+
+            I_trial = self.rng.integers(
+                0, self.M + 1, size=len(indices)
+            )
+
+            X = self.rng.random(len(indices))
+
+            neighbors = nodes[self.sub_adjacency[sub]]
+
+            conflict = np.any(
+                (I_trial[:, None] != neighbors) &
+                (neighbors != 0),
+                axis=1
+            )
+
+            emptying = (
+                (I_trial == 0) &
+                (I != 0) &
+                (X < 1 / self.z)
+            )
+
+            filling = (
+                (I_trial != 0) &
+                (I == 0) &
+                (~conflict) &
+                (X < self.z)
+            )
+
+            changing = (
+                (I_trial != 0) &
+                (I != 0) &
+                (~conflict)
+            )
+
+            update = emptying | filling | changing
+
+            nodes[indices[update]] = I_trial[update]
 
 
     def metropolis_step(self) -> None:
@@ -263,11 +291,11 @@ class LatticeSimulation:
             return (*result, states)
         return result
 
-    def run_increment(self, equilibration: int, sim_type: str = "old", z_step: float = 0.1, steps: int = 1) -> tuple[pd.DataFrame, float]:
+    def run_increment(self, equilibration: int, sim_type: str = "old", z_step: float = 0.1, steps: int = 1, z_max: float = 50) -> tuple[pd.DataFrame, float]:
         if z_step <= 0:
             raise ValueError("Step value must be greater than or equal to 0")
 
-        z_1 = np.arange(self.z_init, 25+z_step, z_step, dtype=float)
+        z_1 = np.arange(self.z_init, z_max+z_step, z_step, dtype=float)
         z_2 = z_1[::-1][1:]
 
         z_values = np.concatenate((z_1, z_2))
@@ -349,11 +377,11 @@ class LatticeSimulation:
         
         G = defaultdict(list)
         for i in np.flatnonzero(occ):
-            g = defaultdict(list)
-            for j in range(len(occ)):
-                dist = matrix[i][j]
-                if (i != j and self.sublattices_dict[i] == self.sublattices_dict[j]):
-                    g[dist].append(occ[j])
+            for j in np.flatnonzero(occ):
+                if i < j:
+                    dist = matrix[i][j]
+                    if (self.sublattices_dict[i] == self.sublattices_dict[j]):
+                        G[dist] = 1 # FIX
             for dist, values in g.items():
                 G[dist].append(np.mean(values))
 

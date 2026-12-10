@@ -15,9 +15,9 @@ for item in os.listdir(directory):
         shutil.rmtree(item_path)
 
 
-arr = [15, 21, 27, 33, 39]
+arr = [18, 27, 36, 45, 54]
 
-z_vals = np.round(np.linspace(0.75, 1.25, 50), 3)
+z_vals = np.round(np.linspace(0.5, 1.5, 30), 3)
 
 M_vals = [30]
 R = 10
