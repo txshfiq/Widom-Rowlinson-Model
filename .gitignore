@@ -1,2 +1,26 @@
+# Research storage (directory or symlink)
 /data
-workflow.toml
+# Local scheduler state (already tracked entries require a separate migration)
+/.row/
+# Python build and runtime artifacts
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+build/
+dist/
+.venv/
+# Notebook checkpoints, editor and OS metadata
+.ipynb_checkpoints/
+.vscode/
+.idea/
+.DS_Store
+# Local configuration and logs
+.env
+.env.*
+!.env.example
+/workflow.local.toml
+*.slurm.out
+slurm-*.out

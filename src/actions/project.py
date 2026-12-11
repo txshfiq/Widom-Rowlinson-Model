@@ -1,1 +1,0 @@
-../../legacy/cpp/run_cpp.py
