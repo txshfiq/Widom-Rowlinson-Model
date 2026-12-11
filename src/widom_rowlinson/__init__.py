@@ -1,0 +1,1 @@
+"""Widom–Rowlinson research package."""

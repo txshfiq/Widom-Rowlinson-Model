@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 from baseline_probe import sample
-from lattice.arch_lattices import gen_lattice
+from widom_rowlinson.lattice.arch_lattices import gen_lattice
 
 REFERENCE = json.loads((Path(__file__).parent / "fixtures/anvil_baseline.json").read_text())
 

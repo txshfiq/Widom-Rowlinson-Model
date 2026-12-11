@@ -4,8 +4,8 @@ import random
 import numpy as np
 import pytest
 
-from core import LatticeSimulation, binder_cumulant, susceptibility
-from lattice.arch_lattices import gen_lattice
+from widom_rowlinson.core import LatticeSimulation, binder_cumulant, susceptibility
+from widom_rowlinson.lattice.arch_lattices import gen_lattice
 
 LATTICES = {"square": 1, "triangular": 1, "hexagonal": 2,
             "kagome": 3, "leaf": 6, "ruby": 6, "star": 6,

@@ -1,8 +1,8 @@
 import argparse
-from paths import SWEEPING, require_data
+from widom_rowlinson.paths import SWEEPING, require_data
 import numpy as np
 
-from core import LatticeSimulation, autocorr
+from widom_rowlinson.core import LatticeSimulation, autocorr
 
 
 

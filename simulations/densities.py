@@ -1,10 +1,10 @@
 import argparse
 from pathlib import Path
-from paths import FREE_ENERGY, require_data
+from widom_rowlinson.paths import FREE_ENERGY, require_data
 
 import numpy as np
 
-from core import LatticeSimulation
+from widom_rowlinson.core import LatticeSimulation
 
 
 def create_density_output_path(lat: str, M: int, run: int) -> Path:

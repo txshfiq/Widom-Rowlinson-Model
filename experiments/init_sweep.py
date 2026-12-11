@@ -4,7 +4,7 @@ import signac
 import os
 import shutil
 import glob
-from src.paths import DATA, WORKSPACE, SAMPLING, RESULTS, SWEEPING, require_data
+from widom_rowlinson.paths import DATA, WORKSPACE, SAMPLING, RESULTS, SWEEPING, require_data
 
 require_data()
 

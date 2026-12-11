@@ -1,10 +1,10 @@
 import argparse
-from paths import SAMPLING, require_data
+from widom_rowlinson.paths import SAMPLING, require_data
 from pathlib import Path
 
 import numpy as np
 
-from core import LatticeSimulation, binder_cumulant, susceptibility
+from widom_rowlinson.core import LatticeSimulation, binder_cumulant, susceptibility
 
 
 if __name__ == "__main__":

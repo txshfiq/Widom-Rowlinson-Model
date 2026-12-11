@@ -6,8 +6,8 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 import numpy as np
-from core import LatticeSimulation, binder_cumulant, susceptibility
-from lattice.arch_lattices import gen_lattice
+from widom_rowlinson.core import LatticeSimulation, binder_cumulant, susceptibility
+from widom_rowlinson.lattice.arch_lattices import gen_lattice
 
 LATTICES = ("square", "triangular", "hexagonal", "kagome", "leaf", "ruby",
             "star", "SHD", "trellis", "bathroom", "snub")

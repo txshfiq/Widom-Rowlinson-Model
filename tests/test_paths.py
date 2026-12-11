@@ -1,11 +1,11 @@
 from pathlib import Path
 import pytest
-import paths
+from widom_rowlinson import paths
 
 
 def test_repository_paths(monkeypatch, tmp_path):
     monkeypatch.chdir(tmp_path)
-    assert paths.ROOT == Path(paths.__file__).resolve().parents[1]
+    assert paths.ROOT == Path(paths.__file__).resolve().parents[2]
     assert paths.DATA == paths.ROOT / "data"
     assert paths.WORKSPACE == paths.DATA / "workspace"
     assert paths.SAMPLING == paths.DATA / "sampling"
