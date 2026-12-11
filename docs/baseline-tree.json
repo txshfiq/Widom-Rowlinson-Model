@@ -1,0 +1,1944 @@
+{
+  "commit": "b9f7cbe090897f30251fc202223affe4cd56b75c",
+  "tree": "2aec6ae9077fce8b453e7450d5cd794dca7c987b",
+  "files": [
+    {
+      "path": ".gitignore",
+      "mode": "100644",
+      "sha": "4bde925351fa53a4e45e11159ffa4fe811147ec8",
+      "size": 19
+    },
+    {
+      "path": ".row/directories.json",
+      "mode": "100644",
+      "sha": "8624d971647c55f9dddfa790632dea584a80772b",
+      "size": 158901
+    },
+    {
+      "path": ".row/submitted.postcard",
+      "mode": "100644",
+      "sha": "7eed372e43de46607b1160bfa63cec2f58cc2136",
+      "size": 64536
+    },
+    {
+      "path": ".vscode/settings.json",
+      "mode": "100644",
+      "sha": "c9ebf2d2794e8b36bb157c3e78a7372073395a3d",
+      "size": 66
+    },
+    {
+      "path": "bin/main_testing",
+      "mode": "100755",
+      "sha": "85940247fafc2ba15d68d44e1a5f9d5bb5a372be",
+      "size": 178704
+    },
+    {
+      "path": "include/.DS_Store",
+      "mode": "100644",
+      "sha": "46af0e6cf8d0f467d4d3d92acf1dace1b25178c0",
+      "size": 6148
+    },
+    {
+      "path": "include/argparse/argparse.hpp",
+      "mode": "100644",
+      "sha": "5d2911a802cc9bc9c11296f0cedf5eb786e1b97c",
+      "size": 29671
+    },
+    {
+      "path": "include/openrand/base_state.h",
+      "mode": "100644",
+      "sha": "b66e396d97ce71cebaf36df3591ef941c78d1631",
+      "size": 11145
+    },
+    {
+      "path": "include/openrand/philox.h",
+      "mode": "100644",
+      "sha": "7f0c85d90b5ef4001d94db3abe82a4f076738a18",
+      "size": 5931
+    },
+    {
+      "path": "include/openrand/squares.h",
+      "mode": "100644",
+      "sha": "71345ec57a67379b0493d9267d0deb808a4155f5",
+      "size": 5397
+    },
+    {
+      "path": "include/openrand/threefry.h",
+      "mode": "100644",
+      "sha": "ce9de1e2e82ba3b7e133007e19dd7f45f562fe42",
+      "size": 4476
+    },
+    {
+      "path": "include/openrand/tyche.h",
+      "mode": "100644",
+      "sha": "6ddb884cbba893cc70bb5843dd4650b2e544004c",
+      "size": 3570
+    },
+    {
+      "path": "include/openrand/util.h",
+      "mode": "100644",
+      "sha": "ff438aa11df939bde00c15338e60b4274a4eb4b1",
+      "size": 4163
+    },
+    {
+      "path": "init.py",
+      "mode": "100644",
+      "sha": "2f037fef86be6c197dd9630db063382710b6440a",
+      "size": 1050
+    },
+    {
+      "path": "init_density.py",
+      "mode": "100644",
+      "sha": "f19885b1652e5c492bbfb452d4fb46e23c011b4e",
+      "size": 797
+    },
+    {
+      "path": "init_sweep.py",
+      "mode": "100644",
+      "sha": "d9cc82ced80c8c4b6f140db66e28e081eef5d221",
+      "size": 777
+    },
+    {
+      "path": "init_test.py",
+      "mode": "100644",
+      "sha": "37fe30eeaf827b1437a420839ba7111e884df6ae",
+      "size": 766
+    },
+    {
+      "path": "main",
+      "mode": "100755",
+      "sha": "e1b7556f4cadbcc147ded62417b24cd4c793e47e",
+      "size": 183032
+    },
+    {
+      "path": "main_testing",
+      "mode": "100755",
+      "sha": "afb46481ddc6bdbee4853bc32dd3ed4b27861490",
+      "size": 178936
+    },
+    {
+      "path": "src/__pycache__/core.cpython-312.pyc",
+      "mode": "100644",
+      "sha": "5bca0309d264d5734b7a5e4cd9c0c10a77bb541b",
+      "size": 25992
+    },
+    {
+      "path": "src/__pycache__/core.cpython-36.pyc",
+      "mode": "100644",
+      "sha": "a9ab7ac19faea60fd09454c3dc4c2f006e56f79b",
+      "size": 9448
+    },
+    {
+      "path": "src/__pycache__/core_temp.cpython-312.pyc",
+      "mode": "100644",
+      "sha": "5e7dd4d32b06e00a534267795b0df21b679d866d",
+      "size": 25997
+    },
+    {
+      "path": "src/__pycache__/core_temp.cpython-36.pyc",
+      "mode": "100644",
+      "sha": "d077e713546c8d167b7475f974546a9b3a4109e1",
+      "size": 9133
+    },
+    {
+      "path": "src/actions/binder_cumulant_run_1.png",
+      "mode": "100644",
+      "sha": "0b8db75c8b39c102e96c8ac86ecc2d8628543837",
+      "size": 108445
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0001.png",
+      "mode": "100644",
+      "sha": "254b9775daa95524edb9b06883a79051c47db4ad",
+      "size": 216608
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0002.png",
+      "mode": "100644",
+      "sha": "e454023be0ab26f9deed5e614578006ad0555bc9",
+      "size": 217213
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0003.png",
+      "mode": "100644",
+      "sha": "90bbdca0f9efa533370129f3544ae4a2a3d5bdc3",
+      "size": 217711
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0004.png",
+      "mode": "100644",
+      "sha": "cd3a5532b3b6175afc3b875bffcb6daa0e24e09f",
+      "size": 217899
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0005.png",
+      "mode": "100644",
+      "sha": "59d4d89f4c0afc1f9991a3d846f2b108cd93df63",
+      "size": 217275
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0006.png",
+      "mode": "100644",
+      "sha": "620636be9eb0312ab22372b4021a71784e0623d8",
+      "size": 218580
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0007.png",
+      "mode": "100644",
+      "sha": "d17821532c297e5a357e486fac3fb24d175e5cee",
+      "size": 216516
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0008.png",
+      "mode": "100644",
+      "sha": "cfa6233b48c5b44b43f52e468325307c4163b627",
+      "size": 217978
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0009.png",
+      "mode": "100644",
+      "sha": "e15c865a503d37012dc3ad5342d1e7f54b54c29b",
+      "size": 218278
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0010.png",
+      "mode": "100644",
+      "sha": "2db44ce080c4ccc8fe8ac73dbfa6fa4ab7f803e2",
+      "size": 217647
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0011.png",
+      "mode": "100644",
+      "sha": "3ea8f416e9a6c81b9b509a0ce00665699ad4aa2f",
+      "size": 216612
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0012.png",
+      "mode": "100644",
+      "sha": "d2d6ef0be1d254286904a5ea059585200d95a11f",
+      "size": 217937
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0013.png",
+      "mode": "100644",
+      "sha": "e3b25aef8b522a2d869410f694320daa05a5eeb3",
+      "size": 217085
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0014.png",
+      "mode": "100644",
+      "sha": "8ec6e03ff6d4b1e2c54c0c59ce680dfd1c7bf782",
+      "size": 216827
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0015.png",
+      "mode": "100644",
+      "sha": "a393487ed317737ea3e649e4c1cbf7c6824f77a8",
+      "size": 217181
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0016.png",
+      "mode": "100644",
+      "sha": "944344c2d0a9e5b25815696e3cb501c014acce8d",
+      "size": 216419
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0017.png",
+      "mode": "100644",
+      "sha": "b038a6312bd1227f96830af75f057e096cacb0be",
+      "size": 216297
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0018.png",
+      "mode": "100644",
+      "sha": "fe702aee0ed6a9cdf5f1343f7f3dd5ccca56d9cc",
+      "size": 217156
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0019.png",
+      "mode": "100644",
+      "sha": "19a821c800515fa1c8e07a7b62e719b072aace62",
+      "size": 218225
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0020.png",
+      "mode": "100644",
+      "sha": "18a515916f2e60032325a1e948023251d092bfa8",
+      "size": 218588
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0021.png",
+      "mode": "100644",
+      "sha": "3fab45c22db5d18c83c818a33efc7165814252b8",
+      "size": 217159
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0022.png",
+      "mode": "100644",
+      "sha": "7b2656dbc75a3ce51e8ec605f32b232c434b0566",
+      "size": 218397
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0023.png",
+      "mode": "100644",
+      "sha": "fece5d43d6b0341a8760b694de630ad9f82cb602",
+      "size": 217000
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0024.png",
+      "mode": "100644",
+      "sha": "c6e20516cfd5f620e2a500b8f1ca1b8d32da5abb",
+      "size": 218338
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0025.png",
+      "mode": "100644",
+      "sha": "678c2654f7c38b53e90e30f3961cc8b1cf998e60",
+      "size": 218155
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0026.png",
+      "mode": "100644",
+      "sha": "ad1ff151a30f6c63e70d48cefb3279e8b57fcb51",
+      "size": 216832
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0027.png",
+      "mode": "100644",
+      "sha": "b00314f2666001a91d6dd89f923bbe9390ac90ff",
+      "size": 218195
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0028.png",
+      "mode": "100644",
+      "sha": "6ec1d86b1056261cc4eb71b82eef67f96d3f5ea6",
+      "size": 219167
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0029.png",
+      "mode": "100644",
+      "sha": "46a6a10a5d91abf44c2d09cd0fbc333b9e58b1d0",
+      "size": 218254
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0030.png",
+      "mode": "100644",
+      "sha": "e8a5a1dd81bbb652beb2d356dc1a75dcde9c0b10",
+      "size": 216639
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0031.png",
+      "mode": "100644",
+      "sha": "06d31ad3c898733df3890ff38f353d713a98c4ec",
+      "size": 217347
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0032.png",
+      "mode": "100644",
+      "sha": "c782cfb1e50a090670a9509f88f1676f5a1d7e34",
+      "size": 218510
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0033.png",
+      "mode": "100644",
+      "sha": "7b628b5bb581220aa80162b46dc06bcf4ca7aaaf",
+      "size": 217636
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0034.png",
+      "mode": "100644",
+      "sha": "1599d13a272251547afec2e0f839937cd07025c7",
+      "size": 217715
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0035.png",
+      "mode": "100644",
+      "sha": "8e903e0dc033ad9c0c6371d2057ff453d285495a",
+      "size": 217962
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0036.png",
+      "mode": "100644",
+      "sha": "e6c331dbd30b20b2439442847d79b739cfea0f0e",
+      "size": 218829
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0037.png",
+      "mode": "100644",
+      "sha": "f36da68751c35f8a94a82538221474ef4520b56a",
+      "size": 218303
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0038.png",
+      "mode": "100644",
+      "sha": "b2d04a1eba40384d00005cf9022345aaffc03454",
+      "size": 217285
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0039.png",
+      "mode": "100644",
+      "sha": "a5d0087195f029b0e230c2149daecd074ad76728",
+      "size": 218246
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0040.png",
+      "mode": "100644",
+      "sha": "59863c660df6774b753d7f4c5ac941cdb2bc44e7",
+      "size": 218143
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0041.png",
+      "mode": "100644",
+      "sha": "c9b74f81a817952e915a8e38f0e05f151ae63dc3",
+      "size": 217772
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0042.png",
+      "mode": "100644",
+      "sha": "6ddaa06e81cb459c341adc6745978aee5c7c4f62",
+      "size": 217635
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0043.png",
+      "mode": "100644",
+      "sha": "0a421227509ccd4abd4d70c6dbb37cad9f3e9dfa",
+      "size": 218559
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0044.png",
+      "mode": "100644",
+      "sha": "221fa477dff9dde7130f6d44025fee8548d5a90b",
+      "size": 217621
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0045.png",
+      "mode": "100644",
+      "sha": "07e06a9b5ee98b75f92b45a4435fcb4c70e01b5d",
+      "size": 218849
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0046.png",
+      "mode": "100644",
+      "sha": "3da10012d8ff4123c0e3fbd52958efb5e0db6071",
+      "size": 218309
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0047.png",
+      "mode": "100644",
+      "sha": "3709538c932c5f2a108dab1233ddaadc49b46cb6",
+      "size": 217107
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0048.png",
+      "mode": "100644",
+      "sha": "ab919e01e52f1ae1c66adbb510bd986b43a3cee9",
+      "size": 218676
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0049.png",
+      "mode": "100644",
+      "sha": "1c1ca270c3b06af9f55f35950b4c1151db369fb2",
+      "size": 217235
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0050.png",
+      "mode": "100644",
+      "sha": "913a8bdfaba62dcd670370038bee323f17559dea",
+      "size": 218131
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0051.png",
+      "mode": "100644",
+      "sha": "c7c2a5342265a1433f8240bcb054413dc64cf06a",
+      "size": 218049
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0052.png",
+      "mode": "100644",
+      "sha": "3216d85067248eadca9fce2dc8a1776b771c23a3",
+      "size": 217773
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0053.png",
+      "mode": "100644",
+      "sha": "48b5e5e82a1117572f1d1c70eb087c77b8a3a896",
+      "size": 217682
+    },
+    {
+      "path": "src/actions/bootstrap_graphs/bootstrap_sample_0054.png",
+      "mode": "100644",
+      "sha": "04882a147b8b81866d515d79923bfe32c40ad00b",
+      "size": 218853
+    },
+    {
+      "path": "src/actions/cumulant_computation.py",
+      "mode": "100644",
+      "sha": "2e5a25ab8ba6091837c027a581baf786f20b1b33",
+      "size": 5025
+    },
+    {
+      "path": "src/actions/finite-size_scaling.png",
+      "mode": "100644",
+      "sha": "461e3badc1d8be9fa17fc4917f8767e87e66078b",
+      "size": 75948
+    },
+    {
+      "path": "src/actions/processor.ipynb",
+      "mode": "100644",
+      "sha": "b07b291bd423c1c7f28d4d6820b0378db8b66404",
+      "size": 281076
+    },
+    {
+      "path": "src/actions/processor.py",
+      "mode": "100644",
+      "sha": "4f9b75868d1b723c77ba8da2dc78c18f4905afee",
+      "size": 11483
+    },
+    {
+      "path": "src/actions/processor_bind.ipynb",
+      "mode": "100644",
+      "sha": "c8497d041d8b9b45528870630d591d16fc708471",
+      "size": 243358
+    },
+    {
+      "path": "src/actions/processor_freeEnergy.ipynb",
+      "mode": "100644",
+      "sha": "e986f9b5b67ff1b83b4e87445a182c53ba492e5f",
+      "size": 2053
+    },
+    {
+      "path": "src/actions/processor_susc.ipynb",
+      "mode": "100644",
+      "sha": "36899fdcf6f29eb585d87a1047c21ec83b834532",
+      "size": 887095
+    },
+    {
+      "path": "src/actions/project.py",
+      "mode": "100644",
+      "sha": "e19e2d5c56aee26bbc2ab010e5685a86453cadb7",
+      "size": 2373
+    },
+    {
+      "path": "src/core.py",
+      "mode": "100644",
+      "sha": "764146fcb3cb3585088affff8c226e2f308cac10",
+      "size": 16350
+    },
+    {
+      "path": "src/core_temp.py",
+      "mode": "100644",
+      "sha": "764146fcb3cb3585088affff8c226e2f308cac10",
+      "size": 16350
+    },
+    {
+      "path": "src/densities.py",
+      "mode": "100644",
+      "sha": "372d7bad46385facc82ae4469f1a384fafa2dba7",
+      "size": 2190
+    },
+    {
+      "path": "src/laboratory.ipynb",
+      "mode": "100644",
+      "sha": "848bb8fe15e1e0b77f839933fa41b5e00ba58cf0",
+      "size": 1112051
+    },
+    {
+      "path": "src/lattice/__pycache__/__init__.cpython-312.pyc",
+      "mode": "100644",
+      "sha": "2e05a4c75d15478878ffc8f8f13da294c07a46f8",
+      "size": 1016
+    },
+    {
+      "path": "src/lattice/__pycache__/__init__.cpython-313.pyc",
+      "mode": "100644",
+      "sha": "bd25c1495f542c44e6c2827b26a43e14e35d61e1",
+      "size": 1014
+    },
+    {
+      "path": "src/lattice/__pycache__/__init__.cpython-36.pyc",
+      "mode": "100644",
+      "sha": "63c443b2ca92e7477ee4fbef0b7c9e6fcf282611",
+      "size": 684
+    },
+    {
+      "path": "src/lattice/__pycache__/arch_lattices.cpython-311.pyc",
+      "mode": "100644",
+      "sha": "e2d28001f753ade0158dbc0081380db893bb59c3",
+      "size": 8978
+    },
+    {
+      "path": "src/lattice/__pycache__/arch_lattices.cpython-312.pyc",
+      "mode": "100644",
+      "sha": "6d33a291b5e9357cfd4cbac8002ad6069a3296f2",
+      "size": 8471
+    },
+    {
+      "path": "src/lattice/__pycache__/arch_lattices.cpython-313.pyc",
+      "mode": "100644",
+      "sha": "2e1b8bf3663c1c5b94f27e407c2071d0aa1296e9",
+      "size": 8327
+    },
+    {
+      "path": "src/lattice/__pycache__/arch_lattices.cpython-36.pyc",
+      "mode": "100644",
+      "sha": "99b4134a1e138bd4be2ac72ff7cd755e51a20617",
+      "size": 5099
+    },
+    {
+      "path": "src/lattice/__pycache__/lattice_display.cpython-312.pyc",
+      "mode": "100644",
+      "sha": "7e318845d9cbba7a9efa44ed734c517ffeafca78",
+      "size": 3054
+    },
+    {
+      "path": "src/lattice/__pycache__/lattice_movie.cpython-312.pyc",
+      "mode": "100644",
+      "sha": "af2e1cbbe38a413de4c52920aa6bfa7edcb917bc",
+      "size": 3894
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_100_square.txt",
+      "mode": "100644",
+      "sha": "fa54d377032d421ba6e0334e2869058ff840c9ca",
+      "size": 245560
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_102_square.txt",
+      "mode": "100644",
+      "sha": "3aeaeb2e39229036fc08a712cfd38cbe747dbf2f",
+      "size": 257276
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_104_square.txt",
+      "mode": "100644",
+      "sha": "633be552f48c3cfdaf1c77812c6d145201352c06",
+      "size": 269224
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_108_square.txt",
+      "mode": "100644",
+      "sha": "713d12360e52dd943310ae1362cd8ca5ce9fb020",
+      "size": 293816
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_10_hexagonal.txt",
+      "mode": "100644",
+      "sha": "bc748d1f56477d969f2ab1d61ce14dab106f258d",
+      "size": 2870
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_10_square.txt",
+      "mode": "100644",
+      "sha": "4875425da6529e5127bc01cde3553239e0ecd824",
+      "size": 1660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_128_square.txt",
+      "mode": "100644",
+      "sha": "e49dfdaeb4c251a47c17b13a99c82afd8917b243",
+      "size": 430696
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_12_hexagonal.txt",
+      "mode": "100644",
+      "sha": "5123b80fc5b85ca94d990fcd54a0ed3b077d3820",
+      "size": 4278
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_12_leaf.txt",
+      "mode": "100644",
+      "sha": "3f999c5d8438eb6e20abd91b004489caef38a946",
+      "size": 21914
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_12_square.txt",
+      "mode": "100644",
+      "sha": "c4fcde73e0a280389c8ad3c267c6ed092cee8f0e",
+      "size": 2584
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_12_triangular.txt",
+      "mode": "100644",
+      "sha": "b5787885a358fb7be1f1ad12be77c507a2cd1a21",
+      "size": 3804
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_15_hexagonal.txt",
+      "mode": "100644",
+      "sha": "9c007920f10d8942bb673428b576ef82316c9625",
+      "size": 6870
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_15_leaf.txt",
+      "mode": "100644",
+      "sha": "9472f7d868848be1326910d03544cdb574d6addc",
+      "size": 36300
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_15_square.txt",
+      "mode": "100644",
+      "sha": "7a5b4b1e067bbbb4a8654fc4b0cba109498afdd3",
+      "size": 4285
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_16_hexagonal.txt",
+      "mode": "100644",
+      "sha": "c6ce0467c94bb0b60e4bd57aa54b3ba38f114203",
+      "size": 7862
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_16_square.txt",
+      "mode": "100644",
+      "sha": "69d059b44db6a15aa73021586a2e72b8b984823e",
+      "size": 4936
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_18_hexagonal.txt",
+      "mode": "100644",
+      "sha": "fe2ea7dfdbc247c44ab9afebeb712c96862c50db",
+      "size": 10038
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_18_leaf.txt",
+      "mode": "100644",
+      "sha": "11e1926fad671b214ec98a3d437c7af0928d7eea",
+      "size": 54714
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_18_square.txt",
+      "mode": "100644",
+      "sha": "5802ee203d5720fe32c8fc1489d21bb6b8db9262",
+      "size": 6364
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_20_hexagonal.txt",
+      "mode": "100644",
+      "sha": "8a6524339d2d9023d1ae311b9e83587fb0c351a2",
+      "size": 12470
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_20_square.txt",
+      "mode": "100644",
+      "sha": "e2cfb9ab807f8b2dd11c457d1f67990c78b368ce",
+      "size": 7960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_21_triangular.txt",
+      "mode": "100644",
+      "sha": "0ab8a345efbf736c7580f3a8e410d9e6fa9f3730",
+      "size": 13011
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_24_square.txt",
+      "mode": "100644",
+      "sha": "35225985b61c5b9edaa3bd6812fa4b2d17b82622",
+      "size": 11656
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_25_hexagonal.txt",
+      "mode": "100644",
+      "sha": "afb937dea55bdb7d2e859ca2d2de04d51ea77f3a",
+      "size": 20420
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_25_square.txt",
+      "mode": "100644",
+      "sha": "54c3e8fd3ea8a9ba387309ac0786acf5d0ac45f5",
+      "size": 12685
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_26_square.txt",
+      "mode": "100644",
+      "sha": "5a3438cce7a9d8deff0ae0001d83c18813ba61db",
+      "size": 13756
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_30_hexagonal.txt",
+      "mode": "100644",
+      "sha": "279e618d9602c3c0c32081d855e6d2ebb37df7a7",
+      "size": 30870
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_30_square.txt",
+      "mode": "100644",
+      "sha": "e55d7f5e66dc3482eeae41e0af6e7f8fd99f08e8",
+      "size": 18460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_30_triangular.txt",
+      "mode": "100644",
+      "sha": "32d80733c658282b6b5e617e293c1f2d5287b0f1",
+      "size": 27240
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_32_hexagonal.txt",
+      "mode": "100644",
+      "sha": "9e58209774a9e89a8aaac56fbd0875187d475249",
+      "size": 35582
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_32_square.txt",
+      "mode": "100644",
+      "sha": "6d97679888d79a0b2ff00ef67ae950623abba9d4",
+      "size": 21160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_34_square.txt",
+      "mode": "100644",
+      "sha": "27e55ab26d35e5947c6c3f5298576ebeba4413c3",
+      "size": 24460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_36_square.txt",
+      "mode": "100644",
+      "sha": "b776deebbd26222a49a498ca4fce8e7d5bc07a48",
+      "size": 27960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_38_square.txt",
+      "mode": "100644",
+      "sha": "fdda4ecb4662a1a50ab1fbd2d256e17ff2ac89e3",
+      "size": 31660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_39_triangular.txt",
+      "mode": "100644",
+      "sha": "8ffb46fefdaff80c19091ea9da0c72fad07953f2",
+      "size": 49617
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_40_square.txt",
+      "mode": "100644",
+      "sha": "a62bacfa0824fae11e28879d57f8b41bc182b04e",
+      "size": 35560
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_42_square.txt",
+      "mode": "100644",
+      "sha": "181a65c83e15610587a95e77337dcf630d496113",
+      "size": 39660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_44_square.txt",
+      "mode": "100644",
+      "sha": "86e6b87fe0e95bbc27bb91c11b593d5c801e7ddd",
+      "size": 43960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_46_square.txt",
+      "mode": "100644",
+      "sha": "430bde2ad5a4a65fb0ac8d019f00e11998507949",
+      "size": 48460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_48_square.txt",
+      "mode": "100644",
+      "sha": "590aeff2c37af6558d2432f91b1e99d15226846a",
+      "size": 53160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_4_hexagonal.txt",
+      "mode": "100644",
+      "sha": "a35245ba927b24840d09f20f43f65cb60cfd8c8d",
+      "size": 386
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_4_square.txt",
+      "mode": "100644",
+      "sha": "6ea9fa30f6fa46e3b8a3c3bd59452c8f39cd435f",
+      "size": 232
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_50_square.txt",
+      "mode": "100644",
+      "sha": "49750884321cb254406bf4101fb59b6110ce515b",
+      "size": 58060
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_52_square.txt",
+      "mode": "100644",
+      "sha": "42668d382f32fcd9803d15e5a5fe5a0fa9fe0384",
+      "size": 63160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_54_square.txt",
+      "mode": "100644",
+      "sha": "eb82cbd74d650779319bf04c642631217d4b7e02",
+      "size": 68460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_56_square.txt",
+      "mode": "100644",
+      "sha": "344e2c733995a92b490db6e221b93cb700457185",
+      "size": 73960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_58_square.txt",
+      "mode": "100644",
+      "sha": "b1f0b7849d51f3050b182adc7033f915cf9bd2c2",
+      "size": 79660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_60_square.txt",
+      "mode": "100644",
+      "sha": "201809a89e3383c3d7f7038bb1ea7cd50c203b8d",
+      "size": 85560
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_62_square.txt",
+      "mode": "100644",
+      "sha": "eab076c02715e7cdf5b69bc16933ceba5d865736",
+      "size": 91660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_64_hexagonal.txt",
+      "mode": "100644",
+      "sha": "7593ace79e36f63970574bcf704c852e3fd8d0be",
+      "size": 152318
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_64_square.txt",
+      "mode": "100644",
+      "sha": "d8a906ad83acc306355ecad5eb429444ae96ba60",
+      "size": 97960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_66_square.txt",
+      "mode": "100644",
+      "sha": "1f7aa38a6a36302fb1a605e86cdc4a8d2fa2992b",
+      "size": 104460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_68_square.txt",
+      "mode": "100644",
+      "sha": "4f063cee1b5d920b23ad43ea922001523880b009",
+      "size": 111160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_6_square.txt",
+      "mode": "100644",
+      "sha": "5daccde45c7031f87d2fd3b74499196354cc9422",
+      "size": 572
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_70_square.txt",
+      "mode": "100644",
+      "sha": "e46324d52e555762467df486a7fae2428fce57a3",
+      "size": 118060
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_72_square.txt",
+      "mode": "100644",
+      "sha": "78ef4fe41c2bc95647bc9fbe5fa65c61dddc8231",
+      "size": 125160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_74_square.txt",
+      "mode": "100644",
+      "sha": "d83f0aa842c6fe74065f7e168c01d7ca5063b0a1",
+      "size": 132460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_76_square.txt",
+      "mode": "100644",
+      "sha": "74f753ceca877a811a92a1ccc348fa00c5d7e91f",
+      "size": 139960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_78_square.txt",
+      "mode": "100644",
+      "sha": "d4a175abd5fa3e67a11bfc1672856c06f532a756",
+      "size": 147660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_80_square.txt",
+      "mode": "100644",
+      "sha": "bec004124954fefd14dd891cbdeef02a9ac96508",
+      "size": 155560
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_81_square.txt",
+      "mode": "100644",
+      "sha": "23a7c99cbdb185da7edd68547593ce68860d941f",
+      "size": 159585
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_82_square.txt",
+      "mode": "100644",
+      "sha": "82f7582f40856fbddfd15281cee86d7e55b1b064",
+      "size": 163660
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_84_square.txt",
+      "mode": "100644",
+      "sha": "0d5719b85f92965255bf6ebf09dc22a10d36a09f",
+      "size": 171960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_86_square.txt",
+      "mode": "100644",
+      "sha": "305cce39f44941f4f816956cbe0ffc4554d6bdb5",
+      "size": 180460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_88_square.txt",
+      "mode": "100644",
+      "sha": "e3eb5dff6fa5d751f5e27e1068a914a12bbd4378",
+      "size": 189160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_8_hexagonal.txt",
+      "mode": "100644",
+      "sha": "da70fe567edb573715d83758e4b7bd5bfc7fe516",
+      "size": 1718
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_8_square.txt",
+      "mode": "100644",
+      "sha": "670a887dec9d3016476efc89e415764d76826dba",
+      "size": 1048
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_90_square.txt",
+      "mode": "100644",
+      "sha": "864949ccdcdfa3bca695c8305f091f419d1dd930",
+      "size": 198060
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_92_square.txt",
+      "mode": "100644",
+      "sha": "5155f1323898ae3a4803d3b9c53a23fd2610d743",
+      "size": 207160
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_94_square.txt",
+      "mode": "100644",
+      "sha": "5f9388754202cab903fad49d9eca6447d5884960",
+      "size": 216460
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_96_square.txt",
+      "mode": "100644",
+      "sha": "df85aabe4ad538bb4b491f76bf9402f98e76ee21",
+      "size": 225960
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_9_hexagonal.txt",
+      "mode": "100644",
+      "sha": "a8f0f4ffe53643034bbf32c4bcec1804d457a301",
+      "size": 2262
+    },
+    {
+      "path": "src/lattice/adj-lists/adj_list_9_leaf.txt",
+      "mode": "100644",
+      "sha": "a483fe84d514099c9318a40fdc7403e9414e2f53",
+      "size": 12086
+    },
+    {
+      "path": "src/lattice/arch_lattices.py",
+      "mode": "100644",
+      "sha": "d55feecf2ec13534bab562e23d32c9267049ded4",
+      "size": 5095
+    },
+    {
+      "path": "src/lattice/lattice_display.py",
+      "mode": "100644",
+      "sha": "2c80d14532da9974cf381952a49d5cd7a18d2cf0",
+      "size": 2817
+    },
+    {
+      "path": "src/lattice/lattice_generation.py",
+      "mode": "100644",
+      "sha": "ca19dc901082e7f70754bbe39c3a7c22895a34b9",
+      "size": 1049
+    },
+    {
+      "path": "src/lattice/lattice_movie.py",
+      "mode": "100644",
+      "sha": "c255d46dbf46de826af962474eee7da4a1b0350e",
+      "size": 2654
+    },
+    {
+      "path": "src/main.cpp",
+      "mode": "100644",
+      "sha": "ecab1a69531d4e43263c567ba7c2f097e103f723",
+      "size": 18271
+    },
+    {
+      "path": "src/practice.py",
+      "mode": "100644",
+      "sha": "54333223e4c4b4d6d34f64ef5e1b7785c90da82a",
+      "size": 289
+    },
+    {
+      "path": "src/simulation.py",
+      "mode": "100644",
+      "sha": "cc6c0af25dd4cc28f614b84a37dc87d5a28e409d",
+      "size": 1768
+    },
+    {
+      "path": "src/sweep_analysis.ipynb",
+      "mode": "100644",
+      "sha": "ace6855f94827d22b6f023906cbd0476faf33088",
+      "size": 133981
+    },
+    {
+      "path": "src/sweeper.py",
+      "mode": "100644",
+      "sha": "df36f15d0ee1a5fa6f6fbd3f01446d9a7bb53a15",
+      "size": 1684
+    },
+    {
+      "path": "src/temp.py",
+      "mode": "100644",
+      "sha": "d870052b340ddc9ca5a100b1811bad822e78f934",
+      "size": 1083
+    },
+    {
+      "path": "src/test.py",
+      "mode": "100644",
+      "sha": "7c7ea7b2f077e405e765decddee530680db66be1",
+      "size": 1105
+    },
+    {
+      "path": "src/testing.ipynb",
+      "mode": "100644",
+      "sha": "1b6f4082b638eb3d14cee787b247af9e6f1ceb0e",
+      "size": 104224
+    },
+    {
+      "path": "src/tests/analyze_tau.py",
+      "mode": "100644",
+      "sha": "0f018ddcaa0c57d55c35c705f9459f6292a059d8",
+      "size": 830
+    },
+    {
+      "path": "src/tests/autocorr_time.png",
+      "mode": "100644",
+      "sha": "eb5558b15199ea031c85f6e2a162b8669ed4a620",
+      "size": 90672
+    },
+    {
+      "path": "src/tests/density/SHD.png",
+      "mode": "100644",
+      "sha": "caf80deaca8fb228cd0aa5034e404b773d00d567",
+      "size": 253716
+    },
+    {
+      "path": "src/tests/density/SHD/M10.npz",
+      "mode": "100644",
+      "sha": "0fd6f92c8778bf706ebe7347ed9dc115d1c6595a",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/SHD/M11.npz",
+      "mode": "100644",
+      "sha": "b13cb6452728d50f8fd19e551f6db40b5210f127",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/SHD/M12.npz",
+      "mode": "100644",
+      "sha": "9855ea677a137554f24a56dbba2ebe8b1c07239c",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/SHD/M2.npz",
+      "mode": "100644",
+      "sha": "b74bb16e3c312efec8ce1fa5fafeb8c1d1936551",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/SHD/M3.npz",
+      "mode": "100644",
+      "sha": "dba430c69817f97e118601c765fd293e2b7303f3",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/SHD/M4.npz",
+      "mode": "100644",
+      "sha": "fffa22472066e6f3c42a5f53fc2302d521d35de7",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/SHD/M5.npz",
+      "mode": "100644",
+      "sha": "68d6db4e352d6390361d82634e4a1f97969b2e4d",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/SHD/M6.npz",
+      "mode": "100644",
+      "sha": "5d0d385e0922eeba7d0dcf2356d6406366b6d82b",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/SHD/M7.npz",
+      "mode": "100644",
+      "sha": "4a26bd4f8b0111528876b23847baf90caf73cba1",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/SHD/M8.npz",
+      "mode": "100644",
+      "sha": "5c849338a4b3e7e10202718c388936fa9ea8fc1c",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/SHD/M9.npz",
+      "mode": "100644",
+      "sha": "814206435c7be41826f07ca4ad5524fa09e0391f",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/analyze.ipynb",
+      "mode": "100644",
+      "sha": "1bffb0c12c0d3ba32dcfec21661d96d7b6222839",
+      "size": 604761
+    },
+    {
+      "path": "src/tests/density/bathroom.png",
+      "mode": "100644",
+      "sha": "1092bf8d2171f55e5fcdc0bc91554c52447bae16",
+      "size": 287786
+    },
+    {
+      "path": "src/tests/density/bathroom/M10.npz",
+      "mode": "100644",
+      "sha": "af878f07297211a08f94d004e6c4e87a508802f4",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M11.npz",
+      "mode": "100644",
+      "sha": "0d08bc391a6df4f7727ba5649d357cae82bcf006",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M12.npz",
+      "mode": "100644",
+      "sha": "72d9dd2dd76629b99c17fef44b62dc80dec16e4e",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M2.npz",
+      "mode": "100644",
+      "sha": "0ce79eb8143e725fc6b040578127fc8cfc2f7392",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M3.npz",
+      "mode": "100644",
+      "sha": "7be9cd46df1fb19555ef22127871a37826b13fca",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M4.npz",
+      "mode": "100644",
+      "sha": "452624739b76c41cb0f862f5b6f48ac840793435",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M5.npz",
+      "mode": "100644",
+      "sha": "a828c859f180f8a07d9e204536ebc9a9eb990014",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M6.npz",
+      "mode": "100644",
+      "sha": "a16d559b97931791188de62bc9b5d656378d33b5",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M7.npz",
+      "mode": "100644",
+      "sha": "926d734b2144609ad3dd32d316256d57fb2dc841",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M8.npz",
+      "mode": "100644",
+      "sha": "161ef8a2496e90163000695f5ec829bd8a5e2559",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/bathroom/M9.npz",
+      "mode": "100644",
+      "sha": "d2578c08d7340f32cd9727422804bb5fa502f9be",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal.png",
+      "mode": "100644",
+      "sha": "5bf02baf99f4687433424e945025ac1626ca10e7",
+      "size": 272187
+    },
+    {
+      "path": "src/tests/density/hexagonal/M10.npz",
+      "mode": "100644",
+      "sha": "2f9baebcb08e950c2ba46ab7d57a9489d3d2806f",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M11.npz",
+      "mode": "100644",
+      "sha": "4899208a86caa7a9bfd1e04641577ac6336331a1",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M12.npz",
+      "mode": "100644",
+      "sha": "495a80062b537df7cfcdb98e73cb50ed97966bf4",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M2.npz",
+      "mode": "100644",
+      "sha": "427e8efc4c75cee2087bd13fe00ed3ca76cbbd9a",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M3.npz",
+      "mode": "100644",
+      "sha": "f1d99c2f24c06b465d2efa48095288cebb1e7533",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M4.npz",
+      "mode": "100644",
+      "sha": "2dfdd91f29e98cbc73fb393f7ec366db1f36c5fa",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M5.npz",
+      "mode": "100644",
+      "sha": "2536cfacc240362de8e4299ee4fac40f7950cc46",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M6.npz",
+      "mode": "100644",
+      "sha": "415dd6725a4ebd1d5095462e55b795a9a77d1856",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M7.npz",
+      "mode": "100644",
+      "sha": "9fdd4c5ee93ae551892419928584d1a64f5c692d",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M8.npz",
+      "mode": "100644",
+      "sha": "b11506d7371a0d0af92f52ac9ccb2ccfdacee60e",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/hexagonal/M9.npz",
+      "mode": "100644",
+      "sha": "9026b03ceae6305a08377f0bbbbbb7bed6e9dac5",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/kagome.png",
+      "mode": "100644",
+      "sha": "28a12a5d5168574844b9e1e4436f637071afd95c",
+      "size": 256850
+    },
+    {
+      "path": "src/tests/density/kagome/M10.npz",
+      "mode": "100644",
+      "sha": "81e265373b8e550a42afd72a4b7a4a377834c83e",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M11.npz",
+      "mode": "100644",
+      "sha": "a0fed1fff7784326b035690219093d385808a900",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M12.npz",
+      "mode": "100644",
+      "sha": "34532573f5abe5e1dbe8db310cde8d60e05e3f8b",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M2.npz",
+      "mode": "100644",
+      "sha": "5e888017cddf6e9e65b6af7e3ba05f89a95891eb",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M3.npz",
+      "mode": "100644",
+      "sha": "479943922fffafd50d3d8e5f33cee13298f200ca",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M4.npz",
+      "mode": "100644",
+      "sha": "473134e37b2663c2e627e016ba90de5dfbcd582a",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M5.npz",
+      "mode": "100644",
+      "sha": "113239b4b64d8dced95e3f4efc0c87878736fae5",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M6.npz",
+      "mode": "100644",
+      "sha": "0065cae9031dd5b776432c6b818741535586d259",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M7.npz",
+      "mode": "100644",
+      "sha": "72e159bed75199fe3e670ae261913cdd2a95a900",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M8.npz",
+      "mode": "100644",
+      "sha": "1254ffc1d0da5a0736eac7b1662453703e8edaf9",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/kagome/M9.npz",
+      "mode": "100644",
+      "sha": "14ac8b15e6c200d6cffd132291db0ac23204969c",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf.png",
+      "mode": "100644",
+      "sha": "ddfcecbad8ebd2c864222cb492c43b4b2d98eab6",
+      "size": 216255
+    },
+    {
+      "path": "src/tests/density/leaf/M10.npz",
+      "mode": "100644",
+      "sha": "b4d4031b0fe914c157c684219f19d9ef51faebfd",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M11.npz",
+      "mode": "100644",
+      "sha": "60c8a48119f2bf37ce6e8ad0ca6b63bc3deedd48",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M12.npz",
+      "mode": "100644",
+      "sha": "7c340bd012214f31ab3a50c4e9a2a86341b5b0c3",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M2.npz",
+      "mode": "100644",
+      "sha": "9845317fc3c79d9f09f3e590a3f534bf19c80c7f",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M3.npz",
+      "mode": "100644",
+      "sha": "e43ac98d3ebbb5cd68f1255d411743b130991553",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M4.npz",
+      "mode": "100644",
+      "sha": "65b6d69276e47d666f7b6c27f31c9bd2c8b72bce",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M5.npz",
+      "mode": "100644",
+      "sha": "26a34b6aac2fad0f28b24f803f62410c0a0e72d5",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M6.npz",
+      "mode": "100644",
+      "sha": "03367aba8bef6c0ecf33da59e429f0ec10675ba9",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M7.npz",
+      "mode": "100644",
+      "sha": "4c1e1fe09a950a485a7be82f307d4d614065e5f3",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M8.npz",
+      "mode": "100644",
+      "sha": "e0595f38fb545520d50d556989be1fe432f3c2e0",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/leaf/M9.npz",
+      "mode": "100644",
+      "sha": "145e757bf8bd016ebdfceac7f1bed1e47b1c9c65",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby.png",
+      "mode": "100644",
+      "sha": "3b2d1bc4727abc50ad9d2f77fc24f4cd5ddba7bc",
+      "size": 249098
+    },
+    {
+      "path": "src/tests/density/ruby/M10.npz",
+      "mode": "100644",
+      "sha": "fdf74905bf81246d127b0449a97badc55100a392",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M11.npz",
+      "mode": "100644",
+      "sha": "196950c19464aaea3668b6f22376aa7e591c5184",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M12.npz",
+      "mode": "100644",
+      "sha": "22dd77b0dda7c71814402c27f5d3ff7e4762b771",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M2.npz",
+      "mode": "100644",
+      "sha": "f4d4117335e06d7454cb48760c622d74f3515a31",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M3.npz",
+      "mode": "100644",
+      "sha": "c65e4562b51193419338098fb789b8c372df45b3",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M4.npz",
+      "mode": "100644",
+      "sha": "a47853372c7a70bbc729f87c9cd4da44378af697",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M5.npz",
+      "mode": "100644",
+      "sha": "43802e7bc43137f81040034b6a1ba35a39aca3f0",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M6.npz",
+      "mode": "100644",
+      "sha": "3123075093a26509dd71fd9c43f290db4ad4a3be",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M7.npz",
+      "mode": "100644",
+      "sha": "7d49f4949c8b2b4cedf6da9239d30722d88d9e0d",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M8.npz",
+      "mode": "100644",
+      "sha": "afdd9379cd4409355004edda381dec6de5de2555",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/ruby/M9.npz",
+      "mode": "100644",
+      "sha": "e9cf013f870c00c3616522afdd7c67d393dcd128",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub.png",
+      "mode": "100644",
+      "sha": "5f262e2306388e8f0a3f51c4c06b415ed8b3a92e",
+      "size": 209033
+    },
+    {
+      "path": "src/tests/density/snub/M10.npz",
+      "mode": "100644",
+      "sha": "a7d12f651b7822a6be2732f0d286cceff263afe8",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M11.npz",
+      "mode": "100644",
+      "sha": "8b91fe9b08475b5ce9f542cbbcdeb132b87c3840",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M12.npz",
+      "mode": "100644",
+      "sha": "12650e1bcd196ce9ff457c11de0d7c7627a6d08d",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M2.npz",
+      "mode": "100644",
+      "sha": "78ef2d4204a1d3fa28454ab160053aaa323a038b",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M3.npz",
+      "mode": "100644",
+      "sha": "98775e8ac78aa45b9ac0f8dca935fa91d2797ad1",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M4.npz",
+      "mode": "100644",
+      "sha": "f5a09e12b38be6b974bb3d1c7c0fbf4d1381695f",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M5.npz",
+      "mode": "100644",
+      "sha": "88faa35a3881d6d5113ebf0b5748561b9a0bbf7d",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M6.npz",
+      "mode": "100644",
+      "sha": "ad8cf5f29075c91006ea992adcddee33e32ef7c4",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M7.npz",
+      "mode": "100644",
+      "sha": "62ced385c2da311cae2e760ce20dda6130deea15",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M8.npz",
+      "mode": "100644",
+      "sha": "acf7ad81ad84dc487b77200277156684fd9e0978",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/snub/M9.npz",
+      "mode": "100644",
+      "sha": "8196f4fc6c8e8185f21d1cd144b32f4022d782a4",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/square.png",
+      "mode": "100644",
+      "sha": "bc033c0baae07440b763c3c796980717e80818e6",
+      "size": 217887
+    },
+    {
+      "path": "src/tests/density/square/M10.npz",
+      "mode": "100644",
+      "sha": "a7b2590a1a3a8095555a238f54c61283bd42f3e7",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M11.npz",
+      "mode": "100644",
+      "sha": "6bd9c8504737e15171b330dcf148f1c2ab396d48",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M12.npz",
+      "mode": "100644",
+      "sha": "51d58ea07c71be60d680ebe83356d4f5bb156222",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M2.npz",
+      "mode": "100644",
+      "sha": "92793e01a1d0a222787cb9e422a83158d748de28",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M3.npz",
+      "mode": "100644",
+      "sha": "49e3c93743a6c5eb6ca285192ecfbb4c8e67afd5",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M4.npz",
+      "mode": "100644",
+      "sha": "b103cb673f39e1c442ddbbcef272ed132903c4b8",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M5.npz",
+      "mode": "100644",
+      "sha": "e797af6542f442bb8f723c97195c564692552cc1",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M6.npz",
+      "mode": "100644",
+      "sha": "4e3ba54106dfb637f656e584ad1afb90f3963507",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M7.npz",
+      "mode": "100644",
+      "sha": "53b61dc0dfd673592b3040c25a5922dc1cf023ca",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M8.npz",
+      "mode": "100644",
+      "sha": "8dc2d44cb5b3528153bf61e5818a2360ac2f3b41",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/square/M9.npz",
+      "mode": "100644",
+      "sha": "d4844f92838c49a7eeeb1aaca96a03d438d97a49",
+      "size": 1700
+    },
+    {
+      "path": "src/tests/density/star.png",
+      "mode": "100644",
+      "sha": "da0fc5861a0a91c6c8bb5fba91bbe4f1985ecb6c",
+      "size": 276306
+    },
+    {
+      "path": "src/tests/density/star/M10.npz",
+      "mode": "100644",
+      "sha": "903c2c57484c0aff4bd1f4a9e0d5e0197a006990",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M11.npz",
+      "mode": "100644",
+      "sha": "036bc015d80d875c926f783be878f6e5f15db8be",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M12.npz",
+      "mode": "100644",
+      "sha": "aedfd36cc7118f69e1d77b029be86cd6c292cb0c",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M2.npz",
+      "mode": "100644",
+      "sha": "943ea607d5691b8e2669752e12bbb8056dd62bb3",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M3.npz",
+      "mode": "100644",
+      "sha": "c52e3cdec0c900d39327a326ad74737a2c477049",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M4.npz",
+      "mode": "100644",
+      "sha": "f80387306f39770a87311b186b005d69ac860262",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M5.npz",
+      "mode": "100644",
+      "sha": "cea9a1d026587587b541cd76b1f0c102590a4211",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M6.npz",
+      "mode": "100644",
+      "sha": "ab34ac052f226c18361cc6c8e03df52e5102bd81",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M7.npz",
+      "mode": "100644",
+      "sha": "b6173884ad545fec3c5cca00326d4bbb83e066db",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M8.npz",
+      "mode": "100644",
+      "sha": "7620b67f5f6f59c70a5c15ad658c4cd8c20dbe03",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/star/M9.npz",
+      "mode": "100644",
+      "sha": "842ac66cf9053510223f33e2f8314297dcf5cf04",
+      "size": 2756
+    },
+    {
+      "path": "src/tests/density/trellis.png",
+      "mode": "100644",
+      "sha": "a57d69282356183f2978d7158483ff1cb6ca2ba6",
+      "size": 209727
+    },
+    {
+      "path": "src/tests/density/trellis/M10.npz",
+      "mode": "100644",
+      "sha": "cba403d4f42c05fe54140e8f746dd4f6bf9d85c5",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M11.npz",
+      "mode": "100644",
+      "sha": "6bf78d513e7266fbdd2bbd4c2110fada7584b98f",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M12.npz",
+      "mode": "100644",
+      "sha": "19a51ca5449911d77a3afb91938d4571c6d8429e",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M2.npz",
+      "mode": "100644",
+      "sha": "21c9e6466d961f95252b69b4c63865a66d23aad1",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M3.npz",
+      "mode": "100644",
+      "sha": "115ed68dd35fe98335f20bcd941c75e4073c54b2",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M4.npz",
+      "mode": "100644",
+      "sha": "0541dc5b7b4d1fe671261bc0934d55d0327373a3",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M5.npz",
+      "mode": "100644",
+      "sha": "f4ee56465143ec0d9cb4e3037f1fdaef87d2fe34",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M6.npz",
+      "mode": "100644",
+      "sha": "f56665ed3d0cb9d89e8748e68132ad433b0b8d33",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M7.npz",
+      "mode": "100644",
+      "sha": "c8b0f739fe9f9c2cdaf3d433012c34cb1480bbdf",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M8.npz",
+      "mode": "100644",
+      "sha": "87b960be8faa05c771fa371596eb1ad0ee07770a",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/trellis/M9.npz",
+      "mode": "100644",
+      "sha": "9f3ef1328e7d03a7cdd8d9daba8d7f5d1c9c7a38",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular.png",
+      "mode": "100644",
+      "sha": "f2c8889e312d3963505560af099bb58e5e493391",
+      "size": 185090
+    },
+    {
+      "path": "src/tests/density/triangular/M10.npz",
+      "mode": "100644",
+      "sha": "1a3822727c9ca1c16311750ae1b1c57e073d2080",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M11.npz",
+      "mode": "100644",
+      "sha": "ac3087f6fda3456f18356cfe7b154cd9af95992c",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M12.npz",
+      "mode": "100644",
+      "sha": "b3c425621b7cc855e3309fa15248f93cfd9cdb73",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M2.npz",
+      "mode": "100644",
+      "sha": "b5db619b19a707eb2560bcf4f13be817b6e8a101",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M3.npz",
+      "mode": "100644",
+      "sha": "26999a9caf9397a793a1b1f337d834d548940df9",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M4.npz",
+      "mode": "100644",
+      "sha": "ce625982deb6b8d8579085725081f786a898bbc9",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M5.npz",
+      "mode": "100644",
+      "sha": "65006bec0eec1185dd1a2d27f73dbf1f437c1eb0",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M6.npz",
+      "mode": "100644",
+      "sha": "d6d6d2852ec4e2e27bbc64fd76487b9634684e6e",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M7.npz",
+      "mode": "100644",
+      "sha": "5ca8f1fa63e8eddf53c88bda2cadcca49f927896",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M8.npz",
+      "mode": "100644",
+      "sha": "929245b0d6940c571328b62736b7a094f0503c17",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/density/triangular/M9.npz",
+      "mode": "100644",
+      "sha": "66370e57457caf9949485a77dbb21e6c3464f559",
+      "size": 3140
+    },
+    {
+      "path": "src/tests/phase_d.py",
+      "mode": "100644",
+      "sha": "66004b906f96356cdf98ec6f458f86f15100b848",
+      "size": 1063
+    },
+    {
+      "path": "src/tests/phase_diagram.png",
+      "mode": "100644",
+      "sha": "73ce207b5994c82f0b7d03bf851487f7a7428029",
+      "size": 40108
+    },
+    {
+      "path": "src/tests/transition_pt.py",
+      "mode": "100644",
+      "sha": "80355afb2db0e2653a5239a5ba0bdf35c8c2fe23",
+      "size": 4518
+    },
+    {
+      "path": "workflow.toml",
+      "mode": "100644",
+      "sha": "56b2b2357ce1201d7387d3d68190465fa35efae6",
+      "size": 1648
+    }
+  ]
+}
