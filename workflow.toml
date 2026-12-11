@@ -2,9 +2,10 @@
 path = "data/workspace/"
 value_file = "signac_statepoint.json"
 
-
 [default.action.submit_options.anvil]
-account = "dmr140129"
+output_file_path = "data/results"
+
+[default.action.submit_options.greatlakes]
 output_file_path = "data/results"
 
 [default.action.group]
@@ -12,43 +13,22 @@ split_by_sort_key = true
 maximum_size = 1
 
 [[action]]
-name = "simulation_cpp"
-products = ["counts.txt.in_progress"]
-command = "python src/actions/project.py -z {/z} -M {/M} -L {/L} -lat {/lat} -run {/run} --action simulation_cpp {directory}"
-[action.resources]
-walltime.per_directory = "50:00:00"
-
-[[action]]
-name = "generate_lattice"
-command = "python src/lattice/lattice_generation.py -L {/L} -l {/lat} --action generate_lattice {directory}"
-products = ["src/lattice/adj-lists/adj_list_{/L}_{/lat}.txt"]
-[action.resources]
-walltime.per_directory = "05:00:00"
-
-[[action]]
-name = "test"
-command = "python src/test.py -p {/p} --action test {directory}"
-products = ["counts.txt.in_progress"]
-[action.resources]
-walltime.per_directory = "30:00:00"
-
-[[action]]
 name = "run_simulation"
-command = "python simulations/simulation.py -z {/z} -M {/M} -L {/L} -lat {/lat} -run {/run} -param {/param} --action run_simulation {directory}"
+command = "python -m widom_rowlinson.hpc run run_simulation {directory}"
 products = ["counts.txt.in_progress"]
 [action.resources]
 walltime.per_directory = "06:00:00"
 
 [[action]]
 name = "sweep"
-command = "python simulations/sweeper.py -z {/z} -M {/M} -lat {/lat} -L {/L} --action sweep {directory}"
+command = "python -m widom_rowlinson.hpc run sweep {directory}"
 products = ["counts.txt.in_progress"]
 [action.resources]
 walltime.per_directory = "6:00:00"
 
 [[action]]
 name = "densities"
-command = "python simulations/densities.py -M {/M} -L {/L} -lat {/lat} -run {/run} --action sweep {directory}"
+command = "python -m widom_rowlinson.hpc run densities {directory}"
 products = ["counts.txt.in_progress"]
 [action.resources]
 walltime.per_directory = "7:00:00"

@@ -1,0 +1,24 @@
+name: wr_lattice
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - setuptools>=68
+  - pip:
+      - numpy
+      - scipy
+      - pandas
+      - networkx
+      - netket
+      - gcol
+      - pymbar
+      - tqdm
+      - matplotlib
+      - plotly
+      - imageio
+      - signac==2.4.1
+      - seaborn
+      - ipykernel
+      - psutil
+      - pytest
