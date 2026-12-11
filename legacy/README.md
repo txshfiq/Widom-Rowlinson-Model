@@ -1,0 +1,3 @@
+# Historical implementations
+
+Archived verbatim; not supported production entry points. Some scripts contain destructive operations and old absolute paths. Never execute against production data. Original Row entry points and C++ paths are temporary symlinks until Phase 6. Legacy imports require the installed package or src on PYTHONPATH. Historical density notebook and datasets are in ../datasets/historical_density; open from that directory and execute only on a disposable copy (it writes figures). Other historical scripts may require manual path adaptation. All three original binaries are preserved, including the distinct original bin/main_testing. No legacy execution or binary portability is certified.
