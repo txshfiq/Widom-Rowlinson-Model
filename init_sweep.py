@@ -4,10 +4,13 @@ import signac
 import os
 import shutil
 import glob
+from src.paths import DATA, WORKSPACE, SAMPLING, RESULTS, SWEEPING, require_data
 
-project = signac.init_project("data/")
+require_data()
 
-directory = "data/workspace"
+project = signac.init_project(str(DATA))
+
+directory = str(WORKSPACE)
 
 for item in os.listdir(directory):
     item_path = os.path.join(directory, item)
@@ -22,12 +25,12 @@ for M in [2, 3, 4, 5, 6, 7, 8, 9, 10, 11]:
         print(job)
 
 
-files = glob.glob(os.path.join("data/sampling/sweeping/", "*"))
+files = glob.glob(os.path.join(str(SWEEPING), "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)
 
-files = glob.glob(os.path.join("data/results/", "*"))
+files = glob.glob(os.path.join(str(RESULTS), "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)

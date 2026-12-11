@@ -2,7 +2,7 @@
 import networkx as nx
 import numpy as np
 import matplotlib.pyplot as plt
-from pathlib import Path
+from paths import MOVIES, require_data
 from tqdm import tqdm
 
 from matplotlib.colors import to_rgb
@@ -16,7 +16,8 @@ def darken_color(color, factor=0.9):
     return tuple(c * factor for c in rgb)
 
 def plot_network_movie(G, pos, nodes_array, lat, M, z, L, skip):
-    output_dir = Path("/home/x-tbashar/wr_lattice/data/movies")
+    require_data()
+    output_dir = MOVIES
     output_dir.mkdir(parents=True, exist_ok=True)
 
     colors = [

@@ -1,4 +1,5 @@
 import argparse
+from paths import SAMPLING, require_data
 from pathlib import Path
 
 import numpy as np
@@ -50,6 +51,7 @@ if __name__ == "__main__":
     parser.add_argument('directories', nargs='+')
 
     args = parser.parse_args()
+    require_data()
 
     L = args.num3
     M = args.num2
@@ -67,7 +69,7 @@ if __name__ == "__main__":
     trajectory, elapsed = WR.run(steps=10000000, equilibration=2500000, sim_type="old")
     z_str = f"{z:.3f}".replace('.', '-')
     
-    filename = f"data/sampling/{param}_L{L}_M{M}_z{z_str}_{lat}_run{run}.npy"
+    filename = SAMPLING / f"{param}_L{L}_M{M}_z{z_str}_{lat}_run{run}.npy"
     U_L = binder_cumulant(trajectory[param].to_numpy())
     s = susceptibility(trajectory[param].to_numpy(), M, L, param)
     np.save(filename, np.array([U_L, s, elapsed]))

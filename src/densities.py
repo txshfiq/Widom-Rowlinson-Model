@@ -1,5 +1,6 @@
 import argparse
 from pathlib import Path
+from paths import FREE_ENERGY, require_data
 
 import numpy as np
 
@@ -7,10 +8,9 @@ from core import LatticeSimulation
 
 
 def create_density_output_path(lat: str, M: int, run: int) -> Path:
+    require_data()
     output_dir = (
-        Path(__file__).resolve().parent.parent
-        / "data"
-        / "freeEnergy"
+        FREE_ENERGY
         / lat
         / f"M{M}"
     )
@@ -50,6 +50,7 @@ if __name__ == "__main__":
     parser.add_argument('directories', nargs='+')
 
     args = parser.parse_args()
+    require_data()
 
     L = args.num3
     M = args.num2

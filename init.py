@@ -4,10 +4,13 @@ import signac
 import os
 import shutil
 import glob
+from src.paths import DATA, WORKSPACE, SAMPLING, RESULTS, SWEEPING, require_data
 
-project = signac.init_project("/home/x-tbashar/wr_lattice/data")
+require_data()
 
-directory = "/home/x-tbashar/wr_lattice/data/workspace"
+project = signac.init_project(str(DATA))
+
+directory = str(WORKSPACE)
 
 for item in os.listdir(directory):
     item_path = os.path.join(directory, item)
@@ -32,12 +35,12 @@ for L in arr:
                 print(job)
 
 
-files = glob.glob(os.path.join("/home/x-tbashar/wr_lattice/data/sampling/", "*"))
+files = glob.glob(os.path.join(str(SAMPLING), "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)
 
-files = glob.glob(os.path.join("/home/x-tbashar/wr_lattice/data/results/", "*"))
+files = glob.glob(os.path.join(str(RESULTS), "*"))
 for f in files:
     if os.path.isfile(f): 
         os.remove(f)

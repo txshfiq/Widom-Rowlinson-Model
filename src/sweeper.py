@@ -1,4 +1,5 @@
 import argparse
+from paths import SWEEPING, require_data
 import numpy as np
 
 from core import LatticeSimulation, autocorr
@@ -38,6 +39,7 @@ if __name__ == "__main__":
 
 
     args = parser.parse_args()
+    require_data()
 
     M = args.num2
     z = args.num1
@@ -61,5 +63,5 @@ if __name__ == "__main__":
     mean_crystal = np.mean(trajectory["crystal"].values)
 
 
-    filename = f"data/sampling/sweeping/M{M}_z{z_str}_lat-{lat}.npy"
+    filename = SWEEPING / f"M{M}_z{z_str}_lat-{lat}.npy"
     np.save(filename, np.array([var_crystal, autocorr_cr, mean_crystal, elapsed]))

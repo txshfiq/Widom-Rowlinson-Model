@@ -9,6 +9,7 @@ import numpy as np
 from tqdm import tqdm
 import gcol
 import glob
+from paths import MOVIES, require_data
 import os
 import networkx as nx
 
@@ -337,7 +338,8 @@ class LatticeSimulation:
 
     def show_movie(self, states: np.ndarray, skip: int = 10) -> None:
 
-        files = glob.glob(os.path.join("/home/x-tbashar/wr_lattice/data/movies", "*"))
+        require_data()
+        files = glob.glob(os.path.join(MOVIES, "*"))
         for f in files:
             if os.path.isfile(f): 
                 os.remove(f)
@@ -351,7 +353,8 @@ class LatticeSimulation:
         from pathlib import Path
         import imageio.v2 as imageio
 
-        folder = Path("/home/x-tbashar/wr_lattice/data/movies")
+        require_data()
+        folder = MOVIES
         output = "movie.mp4"
         fps = 20
 
