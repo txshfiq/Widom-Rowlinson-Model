@@ -1,0 +1,1 @@
+Anvil reference generated from the original scientific implementation at Phase 1 commit 391e5014dcfdae7ce7d87ceb8cf79a78b4c0dee5. Two uploaded probe outputs matched exactly. Original 26 tests passed on Python 3.12.14 in 3.63 seconds. Exact comparisons target the same dependency environment; cross-version differences require investigation, not automatic fixture replacement.
