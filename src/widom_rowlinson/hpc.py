@@ -1,5 +1,6 @@
 """Schema-aware Row selection and guarded dispatch (no scientific changes)."""
 import argparse
+import hashlib
 import json
 import os
 from pathlib import Path
@@ -42,6 +43,56 @@ def simulation_command(action, directory, sp):
     return command + ["--action", "sweep" if action == "densities" else action, directory]
 
 
+def output_path(action, sp):
+    lat = sp["lat"]
+    if not isinstance(lat, str) or not lat or Path(lat).name != lat or lat in (".", ".."):
+        raise ValueError("Invalid lattice name")
+    M, L = int(sp["M"]), int(sp["L"])
+    if action == "densities":
+        return paths.FREE_ENERGY / lat / f"M{M}" / f"run_{int(sp['run'])}.npz"
+    z = f"{float(sp['z']):.3f}".replace(".", "-")
+    if action == "sweep":
+        return paths.SWEEPING / f"M{M}_z{z}_lat-{lat}.npy"
+    param = sp["param"]
+    if param not in ("crystal", "demixed"):
+        raise ValueError("Invalid order parameter")
+    return paths.SAMPLING / f"{param}_L{L}_M{M}_z{z}_{lat}_run{int(sp['run'])}.npy"
+
+
+def guarded_run(action, directory, sp):
+    command = simulation_command(action, directory, sp)
+    output = output_path(action, sp)
+    output.parent.mkdir(parents=True, exist_ok=True)
+    lock = output.with_name(output.name + ".wr-lock")
+    marker = paths.WORKSPACE / directory / f"{action}.complete.json"
+    # Exclusive lock shared by all wrapper jobs targeting the same filename.
+    # A stale lock is deliberately retained after abrupt process termination.
+    lock.mkdir()
+    try:
+        if os.path.lexists(output) or os.path.lexists(marker):
+            raise FileExistsError(f"Existing output or completion record: {output}")
+        subprocess.run(command, cwd=paths.ROOT, check=True)
+        if not output.is_file() or output.stat().st_size == 0:
+            raise RuntimeError(f"Expected output missing or empty: {output}")
+        import numpy as np
+        loaded = np.load(output, allow_pickle=False)
+        if action == "densities":
+            with loaded as archive:
+                if set(archive.files) != {"keys", "low", "high"}:
+                    raise ValueError("Unexpected density archive keys")
+                arrays = [archive[k] for k in ("keys", "low", "high")]
+                if not arrays[0].size or any(a.shape != arrays[0].shape for a in arrays):
+                    raise ValueError("Unexpected density archive shape")
+        elif loaded.shape != ((4,) if action == "sweep" else (3,)):
+            raise ValueError("Unexpected output shape")
+        with output.open("rb") as stream:
+            digest = hashlib.file_digest(stream, "sha256").hexdigest()
+        with marker.open("x") as stream:
+            json.dump({"action": action, "statepoint": sp, "output": str(output.relative_to(paths.DATA)), "sha256": digest}, stream)
+    finally:
+        lock.rmdir()
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     sub = parser.add_subparsers(dest="mode", required=True)
@@ -59,7 +110,7 @@ def main(argv=None):
     paths.require_data()
     if args.mode == "run":
         sp = read_statepoint(paths.WORKSPACE, args.directory)
-        subprocess.run(simulation_command(args.action, args.directory, sp), cwd=paths.ROOT, check=True)
+        guarded_run(args.action, args.directory, sp)
         return
     ids = select(args.action, paths.WORKSPACE)
     if args.mode == "select":
@@ -74,7 +125,7 @@ def main(argv=None):
     env = os.environ.copy()
     env["SBATCH_ACCOUNT"] = args.account
     env["PYTHONPATH"] = str(paths.ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
-    cmd = ["row", "--cluster", args.cluster, "submit", "--action", args.action, "-n", str(args.limit)]
+    cmd = ["row", "submit", "--cluster", args.cluster, "--action", args.action, "-n", str(args.limit)]
     if not args.execute:
         cmd.append("--dry-run")
     subprocess.run(cmd + ids, cwd=paths.ROOT, env=env, check=True)

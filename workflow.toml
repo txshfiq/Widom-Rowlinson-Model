@@ -15,20 +15,20 @@ maximum_size = 1
 [[action]]
 name = "run_simulation"
 command = "python -m widom_rowlinson.hpc run run_simulation {directory}"
-products = ["counts.txt.in_progress"]
+products = ["run_simulation.complete.json"]
 [action.resources]
 walltime.per_directory = "06:00:00"
 
 [[action]]
 name = "sweep"
 command = "python -m widom_rowlinson.hpc run sweep {directory}"
-products = ["counts.txt.in_progress"]
+products = ["sweep.complete.json"]
 [action.resources]
 walltime.per_directory = "6:00:00"
 
 [[action]]
 name = "densities"
 command = "python -m widom_rowlinson.hpc run densities {directory}"
-products = ["counts.txt.in_progress"]
+products = ["densities.complete.json"]
 [action.resources]
 walltime.per_directory = "7:00:00"

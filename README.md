@@ -51,7 +51,7 @@ python -m widom_rowlinson.hpc select run_simulation
 python -m widom_rowlinson.hpc submit run_simulation --cluster anvil --account "$WR_ACCOUNT"
 ```
 
-The second command is intended as a dry run; actual Row invocation and account propagation still require Phase 8 validation. Do not add --execute or submit against production until that validation and storage backups are complete. Actions are run_simulation, sweep and densities, with original walltimes of 6, 6 and 7 hours. Existing product markers are not reliable scientific completion records; reruns can overwrite outputs. Existing sampling, sampling/sweeping and results directories must be prepared in the intended data root before running relevant actions.
+The second command is intended as a dry run; actual Row invocation and account propagation still require Phase 8 validation. Do not add --execute or submit against production until that validation and storage backups are complete. Actions are run_simulation, sweep and densities, with original walltimes of 6, 6 and 7 hours. The guarded wrapper refuses existing output files and writes per-action completion records after validating output structure. Direct simulation CLI calls bypass these guards. Existing sampling, sampling/sweeping and results directories must be prepared in the intended data root before running relevant actions.
 
 ## Scientific validation
 
@@ -75,4 +75,4 @@ The tracked .row scheduler state and editor settings remain temporarily pending 
 
 ## Migration records
 
-See [Phase 2](docs/phase-2-paths.md), [Phase 3](docs/phase-3-layout.md), [Phase 4](docs/phase-4-preservation.md), [Phase 5](docs/phase-5-initialization.md), [Phase 6](docs/phase-6-hpc.md) and [Phase 7](docs/phase-7-hygiene.md). Cross-cluster validation and production deployment remain pending.
+See [Phase 2](docs/phase-2-paths.md), [Phase 3](docs/phase-3-layout.md), [Phase 4](docs/phase-4-preservation.md), [Phase 5](docs/phase-5-initialization.md), [Phase 6](docs/phase-6-hpc.md) and [Phase 7](docs/phase-7-hygiene.md). See [Phase 8 validation](docs/phase-8-validation.md) for strict Anvil and portable Great Lakes tests, Micromamba support and remaining deployment gates.
