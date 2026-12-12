@@ -8,7 +8,7 @@ Research code for Monte Carlo simulations of the lattice Widom–Rowlinson model
 | --- | --- |
 | src/widom_rowlinson/ | Active scientific package, lattice generation, visualization, paths, initialization and HPC dispatch |
 | simulations/ | Simulation, sweep and density command-line entry points |
-| experiments/ | Additive Signac experiment initializers |
+| experiments/ | Fresh or additive Signac experiment initializers |
 | analysis/ | Active finite-size scaling, fugacity and density notebooks |
 | notebooks/ | Interactive laboratory notebook |
 | datasets/historical_density/ | Historical density notebook, NPZ datasets and figures |
@@ -30,7 +30,7 @@ Alternatively export PYTHONPATH="$PWD/src". Row 1.0.1 is a separate executable d
 
 ## Data and experiment initialization
 
-Both Anvil and Great Lakes use external storage symlinks at data/. Do not replace either. Before production migration, follow [the preservation gate](docs/data-preservation.md), including verified persistent backups and scheduler checks.
+The data/ root may be a directory or a symlink to existing storage. Do not replace it. Before production migration, follow [the preservation gate](docs/data-preservation.md), including verified persistent backups and scheduler checks.
 
 From the repository root, with an existing data directory:
 
@@ -40,7 +40,7 @@ python experiments/init_density.py --dry-run
 python experiments/init_sweep.py --dry-run
 ```
 
-Removing --dry-run creates missing Signac jobs (1500 simulation, 100 density, 2400 sweep statepoints). Existing jobs and outputs are retained. --data-root can select an existing disposable directory for initialization tests; it does not redirect the simulation scripts or Row workspace. Do not initialize concurrently with other writers.
+Default initialization now archives the selected experiment's old workspace jobs, recognized outputs and logs, and local Row cache before creating fresh jobs. Use --append to retain existing data, --preview for a parameter table, and --yes to confirm without a prompt. Fresh initialization requires an idle Slurm queue and the repository data root. See [v1.0.1 usage and limitations](docs/release-v1.0.1.md). --data-root is supported for read-only previews and additive initialization only. Do not initialize concurrently with other writers.
 
 ## HPC workflow
 

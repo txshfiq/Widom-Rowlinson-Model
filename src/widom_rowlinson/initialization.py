@@ -1,4 +1,4 @@
-"""Additive experiment initialization; no deletion or simulation execution."""
+"""Experiment initialization with explicit confirmation for fresh runs."""
 import argparse
 from pathlib import Path
 
@@ -48,11 +48,33 @@ def initialize(statepoints, data_root, *, dry_run=False):
 
 
 def main(factory, argv=None):
-    parser = argparse.ArgumentParser(description="Add experiment jobs without deleting existing data.")
-    parser.add_argument("--dry-run", action="store_true", help="Count requested statepoints without writing anything.")
-    parser.add_argument("--data-root", type=Path, help="Existing data directory; defaults to repository data/.")
+    from widom_rowlinson.reset import fresh_initialize
+    parser = argparse.ArgumentParser(description="Initialize a fresh experiment (archive old data), or append.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--dry-run", action="store_true", help="Count requested statepoints without writing.")
+    mode.add_argument("--preview", action="store_true", help="Print proposed statepoints without writing.")
+    mode.add_argument("--append", action="store_true", help="Keep existing jobs and outputs.")
+    parser.add_argument("--yes", action="store_true", help="Confirm fresh initialization without prompting.")
+    parser.add_argument("--data-root", type=Path, help="Existing isolated directory; fresh reset is repository-only.")
     args = parser.parse_args(argv)
     root = args.data_root if args.data_root is not None else paths.require_data()
-    count = initialize(factory(), root, dry_run=args.dry_run)
-    print(f"{'Dry run: requested' if args.dry_run else 'Initialized or retained'} {count} jobs in {root}")
-    print("Existing jobs and outputs are retained. Use a dedicated workspace or filter Row actions by experiment schema.")
+    if not root.is_dir():
+        parser.error("Data directory missing or inaccessible")
+    points = list(factory())
+    if args.preview:
+        import pandas as pd
+        print(pd.DataFrame(points).to_string(index=False))
+    if args.dry_run or args.preview:
+        print(f"Requested {len(points)} statepoints; no changes made.")
+        return
+    if args.append:
+        count = initialize(points, root)
+    else:
+        if args.data_root is not None:
+            parser.error("Fresh reset requires the repository data root; use --append for isolated roots.")
+        if Path.cwd().resolve() != paths.ROOT:
+            parser.error("Wrong imported repository; check PYTHONPATH and current directory.")
+        action = {simulation_statepoints: "run_simulation", sweep_statepoints: "sweep",
+                  density_statepoints: "densities"}[factory]
+        count = fresh_initialize(action, points, root, paths.ROOT, yes=args.yes)
+    print(f"Initialized or retained {count} jobs in {root}")
