@@ -30,7 +30,7 @@ Alternatively export PYTHONPATH="$PWD/src". Row 1.0.1 is a separate executable d
 
 ## Data and experiment initialization
 
-Anvil uses a scratch symlink at data/; Great Lakes uses a normal directory. Do not replace either. Before production migration, follow [the preservation gate](docs/data-preservation.md), including verified persistent backups and scheduler checks.
+Both Anvil and Great Lakes use external storage symlinks at data/. Do not replace either. Before production migration, follow [the preservation gate](docs/data-preservation.md), including verified persistent backups and scheduler checks.
 
 From the repository root, with an existing data directory:
 
@@ -51,7 +51,7 @@ python -m widom_rowlinson.hpc select run_simulation
 python -m widom_rowlinson.hpc submit run_simulation --cluster anvil --account "$WR_ACCOUNT"
 ```
 
-The second command is intended as a dry run; actual Row invocation and account propagation still require Phase 8 validation. Do not add --execute or submit against production until that validation and storage backups are complete. Actions are run_simulation, sweep and densities, with original walltimes of 6, 6 and 7 hours. The guarded wrapper refuses existing output files and writes per-action completion records after validating output structure. Direct simulation CLI calls bypass these guards. Existing sampling, sampling/sweeping and results directories must be prepared in the intended data root before running relevant actions.
+The second command is a dry run. Review the generated script before adding --execute. Refresh PYTHONPATH after changing checkout and verify the imported repository root matches your current directory. Great Lakes live submission passed; Anvil live execution remains unconfirmed. Follow the preservation gate before production use. Actions are run_simulation, sweep and densities, with original walltimes of 6, 6 and 7 hours. The guarded wrapper refuses existing output files and writes per-action completion records after validating output structure. Direct simulation CLI calls bypass these guards. Existing sampling, sampling/sweeping and results directories must be prepared in the intended data root before running relevant actions.
 
 ## Scientific validation
 
@@ -72,6 +72,10 @@ Use a fresh output filename if needed. The exact baseline covers selected lattic
 Historical notebooks retain saved outputs; execute only disposable copies. Legacy scripts may contain destructive operations and obsolete absolute paths. Compatibility imports and C++ path symlinks remain for archival use; they are not active workflow entry points. See [legacy notes](legacy/README.md).
 
 The tracked .row scheduler state and editor settings remain temporarily pending verified local backups. Do not use git clean -fdx or destructive resets. Python bytecode is regenerated and is not scientific data. The shared workflow.toml is tracked; keep private allocation settings outside Git.
+
+## Release notes
+
+See [v1.0.0 release notes](docs/release-v1.0.0.md) for validation scope, migration and known limitations.
 
 ## Migration records
 
