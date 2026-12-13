@@ -91,3 +91,31 @@ def test_guarded_output(tmp_path, monkeypatch, action, factory):
         hpc.guarded_run(action, directory, sp)
     assert not marker.exists()
     assert not lock.exists()
+
+
+@pytest.mark.parametrize("limit", [None, 1, 10, 0, -1])
+@pytest.mark.parametrize("execute", [False, True])
+def test_submission_limit(tmp_path, monkeypatch, limit, execute):
+    from widom_rowlinson import hpc, paths
+    monkeypatch.setattr(paths, "require_data", lambda: tmp_path)
+    monkeypatch.setattr(paths, "RESULTS", tmp_path)
+    monkeypatch.setattr(hpc, "select", lambda action, workspace: ["job1", "job2"])
+    calls = []
+    monkeypatch.setattr(hpc.subprocess, "run", lambda cmd, **kw: calls.append(cmd))
+    args = ["submit", "run_simulation", "--cluster", "greatlakes", "--account", "test"]
+    if limit is not None:
+        args += ["--limit", str(limit)]
+    if execute:
+        args.append("--execute")
+    if limit is not None and limit < 1:
+        with pytest.raises(SystemExit):
+            hpc.main(args)
+        assert not calls
+        return
+    hpc.main(args)
+    expected = ["row", "submit", "--cluster", "greatlakes", "--action", "run_simulation"]
+    if limit is not None:
+        expected += ["-n", str(limit)]
+    if not execute:
+        expected.append("--dry-run")
+    assert calls == [expected + ["job1", "job2"]]

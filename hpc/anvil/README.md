@@ -6,7 +6,7 @@ conda activate wr_lattice
 export PYTHONPATH="$PWD/src"
 python -m widom_rowlinson.hpc submit run_simulation --cluster anvil --account "$WR_ACCOUNT"
 ```
-Set WR_ACCOUNT privately to your actual allocation. Default is dry run, one job. Review the generated script and confirm the account (passed through SBATCH_ACCOUNT), partition and resources before adding --execute. Preserve the existing scratch data symlink. Anvil dry runs and regression tests passed; live smoke completion is unconfirmed. Follow the preservation guidance before production use.
+Set WR_ACCOUNT privately to your actual allocation. Default is dry run for all eligible matching jobs. Use --limit 1 for a single-job preview or --limit N to cap submissions. Review the generated script and confirm the account (passed through SBATCH_ACCOUNT), partition and resources before adding --execute. Preserve the existing scratch data symlink. Anvil dry runs and regression tests passed; live smoke completion is unconfirmed. Follow the preservation guidance before production use.
 
 See [Phase 8 gates](../../docs/phase-8-validation.md). Use a distinct environment name for fresh installation. Do not bypass the guarded wrapper.
 

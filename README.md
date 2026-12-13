@@ -51,7 +51,7 @@ python -m widom_rowlinson.hpc select run_simulation
 python -m widom_rowlinson.hpc submit run_simulation --cluster anvil --account "$WR_ACCOUNT"
 ```
 
-The second command is a dry run. Review the generated script before adding --execute. Refresh PYTHONPATH after changing checkout and verify the imported repository root matches your current directory. Great Lakes live submission passed; Anvil live execution remains unconfirmed. Follow the preservation gate before production use. Actions are run_simulation, sweep and densities, with original walltimes of 6, 6 and 7 hours. The guarded wrapper refuses existing output files and writes per-action completion records after validating output structure. Direct simulation CLI calls bypass these guards. Existing sampling, sampling/sweeping and results directories must be prepared in the intended data root before running relevant actions.
+The second command is a dry run for all eligible matching jobs. Use --limit 1 to preview a single job, or --limit N to cap submissions. Review the generated script before adding --execute. Refresh PYTHONPATH after changing checkout and verify the imported repository root matches your current directory. Great Lakes live submission passed; Anvil live execution remains unconfirmed. Follow the preservation gate before production use. Actions are run_simulation, sweep and densities, with original walltimes of 6, 6 and 7 hours. The guarded wrapper refuses existing output files and writes per-action completion records after validating output structure. Direct simulation CLI calls bypass these guards. Existing sampling, sampling/sweeping and results directories must be prepared in the intended data root before running relevant actions.
 
 ## Scientific validation
 

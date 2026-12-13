@@ -104,7 +104,7 @@ def main(argv=None):
         if mode == "submit":
             p.add_argument("--cluster", choices=("anvil", "greatlakes"), required=True)
             p.add_argument("--account", required=True)
-            p.add_argument("--limit", type=int, default=1)
+            p.add_argument("--limit", type=int, help="Maximum jobs to submit; default is all eligible jobs.")
             p.add_argument("--execute", action="store_true", help="Actually submit; default is dry run.")
     args = parser.parse_args(argv)
     paths.require_data()
@@ -116,7 +116,7 @@ def main(argv=None):
     if args.mode == "select":
         print("\n".join(ids))
         return
-    if args.limit < 1:
+    if args.limit is not None and args.limit < 1:
         parser.error("--limit must be positive")
     if not ids:
         parser.error("No matching jobs; refusing unfiltered submission")
@@ -125,7 +125,9 @@ def main(argv=None):
     env = os.environ.copy()
     env["SBATCH_ACCOUNT"] = args.account
     env["PYTHONPATH"] = str(paths.ROOT / "src") + os.pathsep + env.get("PYTHONPATH", "")
-    cmd = ["row", "submit", "--cluster", args.cluster, "--action", args.action, "-n", str(args.limit)]
+    cmd = ["row", "submit", "--cluster", args.cluster, "--action", args.action]
+    if args.limit is not None:
+        cmd.extend(["-n", str(args.limit)])
     if not args.execute:
         cmd.append("--dry-run")
     subprocess.run(cmd + ids, cwd=paths.ROOT, env=env, check=True)

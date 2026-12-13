@@ -9,3 +9,7 @@ Run targeted tests and an isolated live reset on each cluster before production 
 ## Acceptance — 2026-12-13
 
 Great Lakes: 19 targeted tests passed, one NumPy conversion warning. Disposable CLI validation confirmed 1500 active statepoints after repeated reset, archival of the dummy sampling file, and preservation of the sweep directory. Preview piped to head emitted a benign BrokenPipeError; use less instead. Post-reset Row submission and Anvil validation remain outstanding; user accepted deployment with Anvil validation deferred. Before production submission, preview Row scripts and verify the intended data root. No production data was modified by the validation.
+
+## Submission default follow-up
+
+Omitting --limit now leaves Row's native all-eligible behavior intact. Explicit positive limits still cap jobs; --execute remains required for real submissions. This is not a concurrency limit. New mocked command-construction tests cover both execution modes and invalid limits; cluster execution has not yet been validated for this follow-up.
