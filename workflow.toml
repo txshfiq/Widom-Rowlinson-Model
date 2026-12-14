@@ -10,14 +10,14 @@ output_file_path = "data/results"
 
 [default.action.group]
 split_by_sort_key = true
-maximum_size = 1
+maximum_size = 5
 
 [[action]]
 name = "run_simulation"
 command = "python -m widom_rowlinson.hpc run run_simulation {directory}"
 products = ["run_simulation.complete.json"]
 [action.resources]
-walltime.per_directory = "06:00:00"
+walltime.per_directory = "07:00:00"
 
 [[action]]
 name = "sweep"

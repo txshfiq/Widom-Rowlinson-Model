@@ -66,7 +66,7 @@ if __name__ == "__main__":
 
   
     WR = LatticeSimulation(z, L, M, lat, p=0.8, rng=rng, param=param)
-    trajectory, elapsed = WR.run(steps=10000000, equilibration=2500000, sim_type="old")
+    trajectory, elapsed = WR.run(steps=10000000, equilibration=3000000, sim_type="old")
     z_str = f"{z:.3f}".replace('.', '-')
     
     filename = SAMPLING / f"{param}_L{L}_M{M}_z{z_str}_{lat}_run{run}.npy"

@@ -9,8 +9,8 @@ from widom_rowlinson import paths
 
 def simulation_statepoints():
     for L in [18, 27, 36, 45, 54]:
-        for z in np.round(np.linspace(0.5, 1.5, 30), 3):
-            for M in [30]:
+        for z in np.round(np.linspace(0.3, 1.3, 30), 3):
+            for M in [40]:
                 for r in range(1, 11):
                     yield {"z": float(z), "M": M, "L": L, "lat": "triangular", "run": r, "param": "crystal"}
 
