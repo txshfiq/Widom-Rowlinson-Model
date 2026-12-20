@@ -1,6 +1,6 @@
-# Widom–Rowlinson lattice model
+# Multicomponent Widom–Rowlinson model on Archimedean Lattices
 
-Research code for Monte Carlo simulations of the lattice Widom–Rowlinson model, including lattice geometry, order-parameter measurements, finite-size scaling, fugacity sweeps and density analysis.
+Research code for Monte Carlo simulations of the multicomponent Widom–Rowlinson model, including lattice geometry compatibility and various analysis codes. 
 
 ## Repository layout
 
