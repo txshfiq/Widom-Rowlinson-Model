@@ -2,6 +2,7 @@
 import argparse
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
@@ -13,8 +14,9 @@ SCHEMAS = {
     "run_simulation": {"z", "M", "L", "lat", "run", "param"},
     "sweep": {"z", "M", "L", "lat"},
     "densities": {"M", "L", "lat", "run"},
+    "low_z_densities": {"z", "M", "lat"}
 }
-SCRIPTS = {"run_simulation": "simulation.py", "sweep": "sweeper.py", "densities": "densities.py"}
+SCRIPTS = {"run_simulation": "simulation.py", "sweep": "sweeper.py", "densities": "densities.py", "low_z_densities": "low_z_density.py"}
 
 
 def matches(action, sp):
@@ -45,8 +47,19 @@ def simulation_command(action, directory, sp):
 
 def output_path(action, sp):
     lat = sp["lat"]
-    if not isinstance(lat, str) or not lat or Path(lat).name != lat or lat in (".", ".."):
+    if not isinstance(lat, str) or not lat or Path(lat).name != lat:
         raise ValueError("Invalid lattice name")
+
+    if action == "low_z_densities":
+        z = f"{float(sp['z']):.7f}".replace(".", "-")
+        return (
+            paths.DATA
+            / "LowFugacity"
+            / lat
+            / f"M{int(sp['M'])}"
+            / f"z_{z}.txt"
+        )
+
     M, L = int(sp["M"]), int(sp["L"])
     if action == "densities":
         return paths.FREE_ENERGY / lat / f"M{M}" / f"run_{int(sp['run'])}.npz"
@@ -74,17 +87,26 @@ def guarded_run(action, directory, sp):
         subprocess.run(command, cwd=paths.ROOT, check=True)
         if not output.is_file() or output.stat().st_size == 0:
             raise RuntimeError(f"Expected output missing or empty: {output}")
-        import numpy as np
-        loaded = np.load(output, allow_pickle=False)
-        if action == "densities":
-            with loaded as archive:
-                if set(archive.files) != {"keys", "low", "high"}:
-                    raise ValueError("Unexpected density archive keys")
-                arrays = [archive[k] for k in ("keys", "low", "high")]
-                if not arrays[0].size or any(a.shape != arrays[0].shape for a in arrays):
-                    raise ValueError("Unexpected density archive shape")
-        elif loaded.shape != ((4,) if action == "sweep" else (3,)):
-            raise ValueError("Unexpected output shape")
+        if action == "low_z_densities":
+            try:
+                rho = float(output.read_text(encoding="utf-8").strip())
+            except ValueError as exc:
+                raise ValueError("Low-z output is not a valid scalar density") from exc
+
+            if not math.isfinite(rho) or not 0.0 <= rho <= 1.0:
+                raise ValueError(f"Invalid density value: {rho}")
+        else:
+            import numpy as np
+            loaded = np.load(output, allow_pickle=False)
+            if action == "densities":
+                with loaded as archive:
+                    if set(archive.files) != {"keys", "low", "high"}:
+                        raise ValueError("Unexpected density archive keys")
+                    arrays = [archive[k] for k in ("keys", "low", "high")]
+                    if not arrays[0].size or any(a.shape != arrays[0].shape for a in arrays):
+                        raise ValueError("Unexpected density archive shape")
+            elif loaded.shape != ((4,) if action == "sweep" else (3,)):
+                raise ValueError("Unexpected output shape")
         with output.open("rb") as stream:
             digest = hashlib.file_digest(stream, "sha256").hexdigest()
         with marker.open("x") as stream:

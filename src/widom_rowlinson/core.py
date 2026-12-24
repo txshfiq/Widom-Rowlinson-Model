@@ -114,7 +114,7 @@ class LatticeSimulation:
 
 
         if param is None:
-            param = ["crystal", "demixed"]
+            param = []
 
         if isinstance(param, (list, tuple)):
             self.param = list(param)
@@ -371,6 +371,8 @@ class LatticeSimulation:
         graph = lattice_graph.to_networkx()  
         plot_network(graph, lattice_graph.positions, state, self.lattice_type)
 
+
+    '''
     def corr_func_new(self):
         import matplotlib.pyplot as plt
         occ = (np.array(self.lattice) != 0).astype(int)
@@ -402,6 +404,7 @@ class LatticeSimulation:
         plt.ylabel("Average Occupancy")
         plt.grid()
         plt.show()     
+    '''
 
 
 
