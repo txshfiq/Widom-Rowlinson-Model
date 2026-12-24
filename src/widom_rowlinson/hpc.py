@@ -72,6 +72,48 @@ def output_path(action, sp):
     return paths.SAMPLING / f"{param}_L{L}_M{M}_z{z}_{lat}_run{int(sp['run'])}.npy"
 
 
+def validate_output(action, output):
+    if not output.is_file() or output.stat().st_size == 0:
+        raise RuntimeError(f"Expected output missing or empty: {output}")
+
+    if action == "low_z_densities":
+        try:
+            rho = float(output.read_text(encoding="utf-8").strip())
+        except ValueError as exc:
+            raise ValueError("Low-z output is not a valid scalar density") from exc
+
+        if not math.isfinite(rho) or not 0.0 <= rho <= 1.0:
+            raise ValueError(f"Invalid density value: {rho}")
+        return
+
+    import numpy as np
+    loaded = np.load(output, allow_pickle=False)
+    if action == "densities":
+        with loaded as archive:
+            if set(archive.files) != {"keys", "low", "high"}:
+                raise ValueError("Unexpected density archive keys")
+            arrays = [archive[k] for k in ("keys", "low", "high")]
+            if not arrays[0].size or any(a.shape != arrays[0].shape for a in arrays):
+                raise ValueError("Unexpected density archive shape")
+    elif loaded.shape != ((4,) if action == "sweep" else (3,)):
+        raise ValueError("Unexpected output shape")
+
+
+def write_completion_marker(action, directory, sp, output, marker):
+    with output.open("rb") as stream:
+        digest = hashlib.file_digest(stream, "sha256").hexdigest()
+    with marker.open("x") as stream:
+        json.dump(
+            {
+                "action": action,
+                "statepoint": sp,
+                "output": str(output.relative_to(paths.DATA)),
+                "sha256": digest,
+            },
+            stream,
+        )
+
+
 def guarded_run(action, directory, sp):
     command = simulation_command(action, directory, sp)
     output = output_path(action, sp)
@@ -82,35 +124,22 @@ def guarded_run(action, directory, sp):
     # A stale lock is deliberately retained after abrupt process termination.
     lock.mkdir()
     try:
-        if os.path.lexists(output) or os.path.lexists(marker):
+        if os.path.lexists(marker):
             raise FileExistsError(f"Existing output or completion record: {output}")
-        subprocess.run(command, cwd=paths.ROOT, check=True)
-        if not output.is_file() or output.stat().st_size == 0:
-            raise RuntimeError(f"Expected output missing or empty: {output}")
-        if action == "low_z_densities":
-            try:
-                rho = float(output.read_text(encoding="utf-8").strip())
-            except ValueError as exc:
-                raise ValueError("Low-z output is not a valid scalar density") from exc
 
-            if not math.isfinite(rho) or not 0.0 <= rho <= 1.0:
-                raise ValueError(f"Invalid density value: {rho}")
-        else:
-            import numpy as np
-            loaded = np.load(output, allow_pickle=False)
-            if action == "densities":
-                with loaded as archive:
-                    if set(archive.files) != {"keys", "low", "high"}:
-                        raise ValueError("Unexpected density archive keys")
-                    arrays = [archive[k] for k in ("keys", "low", "high")]
-                    if not arrays[0].size or any(a.shape != arrays[0].shape for a in arrays):
-                        raise ValueError("Unexpected density archive shape")
-            elif loaded.shape != ((4,) if action == "sweep" else (3,)):
-                raise ValueError("Unexpected output shape")
-        with output.open("rb") as stream:
-            digest = hashlib.file_digest(stream, "sha256").hexdigest()
-        with marker.open("x") as stream:
-            json.dump({"action": action, "statepoint": sp, "output": str(output.relative_to(paths.DATA)), "sha256": digest}, stream)
+        if os.path.lexists(output):
+            if action != "low_z_densities" or not output.is_file():
+                raise FileExistsError(f"Existing output or completion record: {output}")
+            # A workspace-only reset removes the marker but deliberately
+            # preserves valid low-z data. Re-register that data without
+            # rerunning or overwriting the simulation.
+            validate_output(action, output)
+            write_completion_marker(action, directory, sp, output, marker)
+            return
+
+        subprocess.run(command, cwd=paths.ROOT, check=True)
+        validate_output(action, output)
+        write_completion_marker(action, directory, sp, output, marker)
     finally:
         lock.rmdir()
 

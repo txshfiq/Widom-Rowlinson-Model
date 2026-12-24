@@ -24,10 +24,18 @@ def reset_plan(action, root):
     workspace = root / "workspace"
     sampling = root / "sampling"
     results = root / "results"
-    for directory in (workspace, sampling, results, root / "freeEnergy", sampling / "sweeping"):
+    low_fugacity = root / "LowFugacity"
+    for directory in (
+        workspace,
+        sampling,
+        results,
+        root / "freeEnergy",
+        sampling / "sweeping",
+        low_fugacity,
+    ):
         if directory.is_symlink():
             raise RuntimeError(f"Unexpected nested symlink: {directory}")
-    for directory in (sampling, root / "freeEnergy"):
+    for directory in (sampling, root / "freeEnergy", low_fugacity):
         if directory.exists() and any(directory.rglob("*.wr-lock")):
             raise RuntimeError("Output locks exist; inspect them before resetting.")
     selected = []
@@ -49,9 +57,14 @@ def reset_plan(action, root):
     elif action == "densities":
         if (root / "freeEnergy").exists():
             selected.append(root / "freeEnergy")
+    elif action == "low_z_densities":
+        # Low-z results are persistent data. Reset only the matching
+        # workspace jobs and leave LowFugacity untouched.
+        pass
     else:
         raise ValueError("Unknown action")
-    selected.extend(sorted(results.glob(action + "-*.out")))
+    if action != "low_z_densities":
+        selected.extend(sorted(results.glob(action + "-*.out")))
     if any(p.is_symlink() for p in selected):
         raise RuntimeError("Unexpected symlink in reset plan")
     return selected
