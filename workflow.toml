@@ -31,7 +31,7 @@ name = "densities"
 command = "python -m widom_rowlinson.hpc run densities {directory}"
 products = ["densities.complete.json"]
 [action.resources]
-walltime.per_directory = "7:00:00"
+walltime.per_directory = "8:00:00"
 
 [[action]]
 name = "low_z_densities"

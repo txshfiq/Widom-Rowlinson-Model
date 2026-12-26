@@ -65,14 +65,15 @@ if __name__ == "__main__":
 
     WR = LatticeSimulation(0, L, M, lat, p=0.75, rng=rng)
     d, _ ,_ = WR.run_increment(
-                                                                equilibration=30000,
-                                                                steps=10000,
-                                                                z_step=0.4,
-                                                                z_max=50,
+                                                                equilibration=200000,
+                                                                steps=100000,
+                                                                z_step=0.5,
+                                                                z_max=25,
                                                             )
 
     filename = create_density_output_path(lat, M, run)
 
+    
     y1 = []
     y2 = []
 

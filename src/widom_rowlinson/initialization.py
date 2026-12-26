@@ -16,8 +16,8 @@ def simulation_statepoints():
 
 
 def density_statepoints():
-    for L, lat in zip([33], ["triangular"]):
-        for M in [6, 10, 15, 20, 30]:
+    for L, lat in zip([42], ["triangular"]):
+        for M in [10, 20, 30, 40]:
             for run in range(20):
                 yield {"M": M, "L": L, "lat": lat, "run": run + 1}
 
@@ -30,7 +30,7 @@ def sweep_statepoints():
 def low_z_statepoints():
     for M in [10, 20, 30, 40]:
         for z in np.geomspace(1e-5, 0.5, 200):
-            yield {"z": float(z), "M": M, "lat": "square"}
+            yield {"z": float(z), "M": M, "lat": "hexagonal"}
 
 
 def initialize(statepoints, data_root, *, dry_run=False):
@@ -54,14 +54,18 @@ def initialize(statepoints, data_root, *, dry_run=False):
 
 def main(factory, argv=None):
     from widom_rowlinson.reset import fresh_initialize
-    parser = argparse.ArgumentParser(description="Initialize a fresh experiment (archive old data), or append.")
+    parser = argparse.ArgumentParser(description="Archive all workspace jobs and initialize a fresh experiment, or append.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--dry-run", action="store_true", help="Count requested statepoints without writing.")
     mode.add_argument("--preview", action="store_true", help="Print proposed statepoints without writing.")
     mode.add_argument("--append", action="store_true", help="Keep existing jobs and outputs.")
     parser.add_argument("--yes", action="store_true", help="Confirm fresh initialization without prompting.")
     parser.add_argument("--data-root", type=Path, help="Existing isolated directory; fresh reset is repository-only.")
+    parser.add_argument("--force-unlock", action="store_true",
+                        help="Archive stale output locks during fresh initialization only.")
     args = parser.parse_args(argv)
+    if args.force_unlock and (args.append or args.preview or args.dry_run):
+        parser.error("--force-unlock requires fresh initialization")
     root = args.data_root if args.data_root is not None else paths.require_data()
     if not root.is_dir():
         parser.error("Data directory missing or inaccessible")
@@ -81,5 +85,6 @@ def main(factory, argv=None):
             parser.error("Wrong imported repository; check PYTHONPATH and current directory.")
         action = {simulation_statepoints: "run_simulation", sweep_statepoints: "sweep",
                   density_statepoints: "densities", low_z_statepoints: "low_z_densities"}[factory]
-        count = fresh_initialize(action, points, root, paths.ROOT, yes=args.yes)
+        count = fresh_initialize(action, points, root, paths.ROOT, yes=args.yes,
+                                 force_unlock=args.force_unlock)
     print(f"Initialized or retained {count} jobs in {root}")

@@ -1,7 +1,6 @@
-"""Selective fresh initialization; archive rather than permanently erase data."""
+"""Archive all Signac jobs but only the selected experiment's resettable outputs."""
 import getpass
 import json
-import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -19,7 +18,7 @@ def assert_idle():
         raise RuntimeError("Pending/running jobs exist; wait before resetting experiments.")
 
 
-def reset_plan(action, root):
+def reset_plan(action, root, points, *, force_unlock=False):
     root = Path(root)
     workspace = root / "workspace"
     sampling = root / "sampling"
@@ -35,10 +34,35 @@ def reset_plan(action, root):
     ):
         if directory.is_symlink():
             raise RuntimeError(f"Unexpected nested symlink: {directory}")
-    for directory in (sampling, root / "freeEnergy", low_fugacity):
-        if directory.exists() and any(directory.rglob("*.wr-lock")):
-            raise RuntimeError("Output locks exist; inspect them before resetting.")
+    # Simulation outputs live directly in sampling; sweeps use a separate subtree.
     selected = []
+    if action == "densities":
+        lattices = {sp["lat"] for sp in points}
+        if any(not isinstance(lat, str) or not lat or lat == ".." or Path(lat).name != lat
+               for lat in lattices):
+            raise ValueError("Invalid lattice name")
+        directories = [root / "freeEnergy" / lat for lat in sorted(lattices)]
+    elif action == "sweep":
+        directories = [sampling / "sweeping"]
+    elif action == "run_simulation":
+        directories = [sampling]
+    elif action == "low_z_densities":
+        directories = [low_fugacity]
+    else:
+        raise ValueError("Unknown action")
+
+    pattern = "*.wr-lock" if action == "run_simulation" else "**/*.wr-lock"
+    for directory in directories:
+        if directory.is_symlink():
+            raise RuntimeError(f"Unexpected nested symlink: {directory}")
+        for lock in directory.glob(pattern):
+            if not force_unlock:
+                raise RuntimeError(f"Cannot reset {action}: inspect {lock}. "
+                                   "Use --force-unlock only if the writer has stopped.")
+            print(f"Stale lock to archive: {lock}")
+            # Sweep and density locks move with their containing directories.
+            if action in ("run_simulation", "low_z_densities"):
+                selected.append(lock)
     if workspace.exists():
         for job in sorted(workspace.iterdir()):
             if job.is_symlink():
@@ -46,23 +70,14 @@ def reset_plan(action, root):
             sp = job / "signac_statepoint.json"
             if sp.is_symlink():
                 raise RuntimeError(f"Unexpected statepoint symlink: {sp}")
-            if sp.is_file() and matches(action, json.loads(sp.read_text())):
+            if sp.is_file():
                 selected.append(job)
     if action == "run_simulation":
         for pattern in ("crystal_L*_M*_z*_*_run*.npy", "demixed_L*_M*_z*_*_run*.npy"):
             selected.extend(sorted(sampling.glob(pattern)))
-    elif action == "sweep":
-        if (sampling / "sweeping").exists():
-            selected.append(sampling / "sweeping")
-    elif action == "densities":
-        if (root / "freeEnergy").exists():
-            selected.append(root / "freeEnergy")
-    elif action == "low_z_densities":
-        # Low-z results are persistent data. Reset only the matching
-        # workspace jobs and leave LowFugacity untouched.
-        pass
-    else:
-        raise ValueError("Unknown action")
+    elif action in ("sweep", "densities"):
+        selected.extend(directory for directory in directories if directory.exists())
+    # Low-z resets archive only workspace jobs, preserving outputs and logs.
     if action != "low_z_densities":
         selected.extend(sorted(results.glob(action + "-*.out")))
     if any(p.is_symlink() for p in selected):
@@ -70,7 +85,7 @@ def reset_plan(action, root):
     return selected
 
 
-def fresh_initialize(action, points, root, repo, *, yes=False):
+def fresh_initialize(action, points, root, repo, *, yes=False, force_unlock=False):
     root, repo = Path(root), Path(repo)
     points = list(points)
     if not points or not all(matches(action, sp) for sp in points):
@@ -80,13 +95,14 @@ def fresh_initialize(action, points, root, repo, *, yes=False):
     for sp in points:
         json.dumps(sp, allow_nan=False)
     assert_idle()
-    selected = reset_plan(action, root)
+    selected = reset_plan(action, root, points, force_unlock=force_unlock)
     row_state = repo / ".row"
     if row_state.is_symlink():
         raise RuntimeError("Unexpected .row symlink")
     print(f"Fresh {action}: {len(points)} requested jobs; {len(selected)} existing paths to archive.")
     if (selected or row_state.exists()) and not yes:
-        if input("Archive previous experiment and reset local Row cache? [y/N]: ").strip().lower() not in ("y", "yes"):
+        prompt = f"Archive all workspace jobs, reset {action} outputs as applicable, and clear the Row cache? [y/N]: "
+        if input(prompt).strip().lower() not in ("y", "yes"):
             raise SystemExit("Cancelled; no changes made.")
     assert_idle()
     # No concurrent submissions or writers are permitted during this operation.

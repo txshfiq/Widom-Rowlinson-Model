@@ -36,7 +36,16 @@ python experiments/init_density.py --dry-run
 python experiments/init_sweep.py --dry-run
 ```
 
-Default initialization archives the selected experiment's old workspace jobs, recognized outputs and logs, and local Row cache before creating fresh jobs. Use --append to retain existing data, --preview for a parameter table, and --yes to confirm without a prompt.
+Default initialization archives all Signac workspace jobs across all methods and the local Row cache, then creates only the requested jobs. It archives recognized outputs and logs only for the selected method; low-z density outputs and logs are always preserved. Use --append to keep existing jobs and outputs, --preview for a parameter table, and --yes to confirm without a prompt.
+
+Fresh density initialization archives only the lattice folders named in the new grid under
+`data/freeEnergy/`. Other lattices stay in place. Rerunning a lattice replaces its whole folder.
+
+If a timeout leaves a `.wr-lock`, verify that the writer has stopped, then add
+`--force-unlock` to the usual fresh initialization command, for example
+`python experiments/init_density.py --force-unlock`. This archives locks in the reset
+scope along with the normal reset under `data/.wr-archive/`. It does not bypass
+the Slurm check or confirmation prompt.
 
 ## Running jobs
 
