@@ -28,7 +28,7 @@ def binder_cumulant(data: np.ndarray) -> float:
 def transition_processor(
     lattice: str, M: int, z_crit: float, z_crit_err: float, transition_type: str
 ) -> Path:
-    """Insert or replace the lattice's estimate for M, regardless of transition type."""
+    """Insert or replace the lattice's estimate for (M, transition_type)."""
     if not lattice.isidentifier():
         raise ValueError("lattice must be a single lattice identifier")
     if isinstance(M, bool) or not isinstance(M, (int, np.integer)) or M < 1:
@@ -51,9 +51,9 @@ def transition_processor(
         header = next(reader, None)
         if header is not None and header != columns:
             raise ValueError(f"Unexpected CSV header in {path}")
-        # Keep the latest measurement for any pre-existing duplicate M.
-        rows = {int(row[0]): row for row in reader if row}
-        rows[int(M)] = [int(M), float(z_crit), float(z_crit_err), transition_type]
+        # Keep the latest measurement for any pre-existing duplicate (M, transition_type).
+        rows = {(int(row[0]), row[3]): row for row in reader if row}
+        rows[int(M), transition_type] = [int(M), float(z_crit), float(z_crit_err), transition_type]
 
         stream.seek(0)
         stream.truncate()

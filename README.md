@@ -76,8 +76,9 @@ Run on a network-enabled node before analysis and after saving new points.
 Each datasets/transitions/<lattice>/transitions.csv maps to the identically
 named tab (columns M, z_crit, z_crit_err, transition_type). Missing points
 are copied both ways. Existing estimates are never overwritten by sync.
-For conflicting M values, reconcile the CSV and tab manually and rerun.
-Avoid simultaneous syncs of the same new M: Sheets appends are not unique;
+Each (M, transition_type) pair is unique per lattice. Different types can share M.
+For conflicting estimates of the same pair, reconcile the CSV and tab manually and rerun.
+Avoid simultaneous syncs of the same new pair: Sheets appends are not unique;
 if duplicates are reported, reconcile them in the tab before retrying.
 Deletion is not propagated. Use Sheets for ongoing data exchange, not Git:
 the 11 local transition CSVs are ignored and created on first sync.

@@ -25,14 +25,15 @@ def points(rows):
         if not row:
             continue
         m, z, err, kind = row
-        key = int(str(m))
-        if key < 1 or kind not in ("G -> D", "G -> C", "C -> D"):
+        m = int(str(m))
+        if m < 1 or kind not in ("G -> D", "G -> C", "C -> D"):
             raise ValueError(f"Invalid transition: {row}")
         if not all(math.isfinite(float(x)) and float(x) >= 0 for x in (z, err)):
             raise ValueError(f"Invalid estimate: {row}")
+        key = (m, kind)
         if key in result:
-            raise ValueError(f"Duplicate M={key}; check the table before syncing")
-        result[key] = [key, float(z), float(err), kind]
+            raise ValueError(f"Duplicate (M, transition_type)={key}; check the table before syncing")
+        result[key] = [m, float(z), float(err), kind]
     return result
 
 
@@ -66,7 +67,7 @@ def sync_lattice(path, tab):
 
         missing = sorted(local.keys() - remote.keys())
         if missing:
-            tab.append_rows([local[m] for m in missing], table_range="A:D",
+            tab.append_rows([local[key] for key in missing], table_range="A:D",
                             value_input_option="RAW", insert_data_option="INSERT_ROWS")
             # Include concurrent appends and detect duplicate keys after a race.
             remote = read_remote(tab)
@@ -78,19 +79,19 @@ def sync_lattice(path, tab):
             stream.seek(0, os.SEEK_END)
             if not content.endswith(("\r", "\n")):
                 stream.write("\n")
-            csv.writer(stream).writerows(remote[m] for m in incoming)
+            csv.writer(stream).writerows(remote[key] for key in incoming)
 
         print(f"{tab.title}: uploaded {len(missing)}, downloaded {len(incoming)}")
         # Sheets rounds numeric cells to about 15 significant digits.
         conflicts = []
-        for m in sorted(local.keys() & remote.keys()):
-            _, z, err, kind = local[m]
-            _, other_z, other_err, other_kind = remote[m]
-            if (kind != other_kind or not math.isclose(z, other_z, rel_tol=1e-14)
+        for key in sorted(local.keys() & remote.keys()):
+            _, z, err, _ = local[key]
+            _, other_z, other_err, _ = remote[key]
+            if (not math.isclose(z, other_z, rel_tol=1e-14)
                     or not math.isclose(err, other_err, rel_tol=1e-14)):
-                conflicts.append(m)
+                conflicts.append(key)
         if conflicts:
-            raise ValueError(f"Different estimates for M={conflicts}; both versions kept")
+            raise ValueError(f"Different estimates for (M, transition_type)={conflicts}; both versions kept")
 
 
 def main():
