@@ -24,3 +24,9 @@ dist/
 /workflow.local.toml
 *.slurm.out
 slurm-*.out
+
+# Google Sheets service account (local only)
+transition-data.json
+
+# Per-cluster transition data synced through Google Sheets
+/datasets/transitions/*/transitions.csv

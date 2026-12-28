@@ -10,6 +10,7 @@ dependencies = ["numpy", "scipy", "pandas", "networkx", "netket", "gcol", "pymba
 
 [project.optional-dependencies]
 workflow = ["signac"]
+sync = ["gspread>=6,<7"]
 analysis = ["seaborn", "ipykernel", "psutil"]
 test = ["pytest"]
 
@@ -19,3 +20,4 @@ include = ["widom_rowlinson*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+pythonpath = ["src"]
