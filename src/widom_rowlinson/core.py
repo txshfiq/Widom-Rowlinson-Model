@@ -1,4 +1,8 @@
 from collections import deque, defaultdict
+import csv
+import fcntl
+import math
+from pathlib import Path
 import time
 from typing import Dict, List, Optional, Union
 from widom_rowlinson.lattice.arch_lattices import gen_lattice
@@ -9,7 +13,7 @@ import numpy as np
 from tqdm import tqdm
 import gcol
 import glob
-from widom_rowlinson.paths import MOVIES, require_data
+from widom_rowlinson.paths import MOVIES, TRANSITIONS, require_data
 import os
 import networkx as nx
 
@@ -19,6 +23,45 @@ def binder_cumulant(data: np.ndarray) -> float:
     s_4 = data**4
     U_L = 1 - (1 / 3) * (np.mean(s_4) / np.mean(s_2)**2)
     return U_L
+
+
+def transition_processor(
+    lattice: str, M: int, z_crit: float, z_crit_err: float, transition_type: str
+) -> Path:
+    """Insert or replace the lattice's estimate for M, regardless of transition type."""
+    if not lattice.isidentifier():
+        raise ValueError("lattice must be a single lattice identifier")
+    if isinstance(M, bool) or not isinstance(M, (int, np.integer)) or M < 1:
+        raise ValueError("M must be a positive integer")
+    if not math.isfinite(z_crit) or z_crit < 0:
+        raise ValueError("z_crit must be finite and nonnegative")
+    if not math.isfinite(z_crit_err) or z_crit_err < 0:
+        raise ValueError("z_crit_err must be finite and nonnegative")
+    if transition_type not in ("G -> D", "G -> C", "C -> D"):
+        raise ValueError("transition_type must be G -> D, G -> C, or C -> D")
+
+    path = TRANSITIONS / lattice / "transitions.csv"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    columns = ["M", "z_crit", "z_crit_err", "transition_type"]
+    with path.open("a+", newline="", encoding="utf-8") as stream:
+        # Keep the lock across the entire read-modify-write operation.
+        fcntl.flock(stream, fcntl.LOCK_EX)
+        stream.seek(0)
+        reader = csv.reader(stream)
+        header = next(reader, None)
+        if header is not None and header != columns:
+            raise ValueError(f"Unexpected CSV header in {path}")
+        # Keep the latest measurement for any pre-existing duplicate M.
+        rows = {int(row[0]): row for row in reader if row}
+        rows[int(M)] = [int(M), float(z_crit), float(z_crit_err), transition_type]
+
+        stream.seek(0)
+        stream.truncate()
+        writer = csv.writer(stream)
+        writer.writerow(columns)
+        writer.writerows(rows.values())
+    return path
+
 
 
 def critical_exponent(M: int, parameter: str):

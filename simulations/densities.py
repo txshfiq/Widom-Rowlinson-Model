@@ -7,7 +7,7 @@ import numpy as np
 from widom_rowlinson.core import LatticeSimulation
 
 
-def create_density_output_path(lat: str, M: int, run: int) -> Path:
+def create_density_output_path(lat: str, M: int, run: int, L: int) -> Path:
     require_data()
     output_dir = (
         FREE_ENERGY
@@ -15,7 +15,7 @@ def create_density_output_path(lat: str, M: int, run: int) -> Path:
         / f"M{M}"
     )
     output_dir.mkdir(parents=True, exist_ok=True)
-    return output_dir / f"run_{run}.npz"
+    return output_dir / f"run_{run}L_{L}.npz"
 
 
 if __name__ == "__main__":
@@ -71,8 +71,8 @@ if __name__ == "__main__":
                                                                 z_max=25,
                                                             )
 
-    filename = create_density_output_path(lat, M, run)
-
+    filename = create_density_output_path(lat, M, run, L)
+    
     
     y1 = []
     y2 = []

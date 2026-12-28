@@ -16,10 +16,10 @@ def simulation_statepoints():
 
 
 def density_statepoints():
-    for L, lat in zip([42], ["triangular"]):
-        for M in [10, 20, 30, 40]:
+    for L in [15, 30, 45, 60, 75]:
+        for M in [25, 30, 35, 40, 45]:
             for run in range(20):
-                yield {"M": M, "L": L, "lat": lat, "run": run + 1}
+                yield {"M": M, "L": L, "lat": "triangular", "run": run + 1}
 
 
 def sweep_statepoints():

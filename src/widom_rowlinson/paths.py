@@ -2,6 +2,7 @@
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+TRANSITIONS = ROOT / "datasets" / "transitions"
 DATA = ROOT / "data"
 WORKSPACE = DATA / "workspace"
 SAMPLING = DATA / "sampling"

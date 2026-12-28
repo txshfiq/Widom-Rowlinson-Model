@@ -69,3 +69,4 @@ if __name__ == "__main__":
    
     with open(filename, "w") as file:
         file.write(str(rho))
+
