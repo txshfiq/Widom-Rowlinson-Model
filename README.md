@@ -55,33 +55,3 @@ python -m widom_rowlinson.hpc submit run_simulation --cluster anvil --account "$
 ```
 
 The second command is a dry run for all eligible matching jobs. Use --limit 1 to preview a single job; not specifying a limit value will automatically set the limit to the total number of available statepoints. Review the generated script before adding --execute.
-
-### Shared transition points
-
-On each cluster, install the Sheets dependency in the active environment
-(`python -m pip install 'gspread>=6,<7'`). Give each service account Editor
-access to the same spreadsheet. Set these in your shell, not in Git:
-
-```bash
-export GOOGLE_APPLICATION_CREDENTIALS="$HOME/.config/transition-data.json"
-export TRANSITION_SHEET_ID="ID between /d/ and /edit in the spreadsheet URL"
-python src/transition_sync.py
-```
-
-Without these variables the script uses src/transition-data.json and opens
-“Transition Data” by title. Prefer the ID to avoid ambiguous titles.
-Keep credentials private and outside the checkout when possible.
-
-Run on a network-enabled node before analysis and after saving new points.
-Each datasets/transitions/<lattice>/transitions.csv maps to the identically
-named tab (columns M, z_crit, z_crit_err, transition_type). Missing points
-are copied both ways. Existing estimates are never overwritten by sync.
-Each (M, transition_type) pair is unique per lattice. Different types can share M.
-For conflicting estimates of the same pair, reconcile the CSV and tab manually and rerun.
-Avoid simultaneous syncs of the same new pair: Sheets appends are not unique;
-if duplicates are reported, reconcile them in the tab before retrying.
-Deletion is not propagated. Use Sheets for ongoing data exchange, not Git:
-the 11 local transition CSVs are ignored and created on first sync.
-Before pulling the commit that untracks them on another cluster, back up
-the transition directory outside the checkout. Restore local results from
-that backup after pulling, then run sync to merge with Sheets.
