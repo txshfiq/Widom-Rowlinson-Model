@@ -16,6 +16,32 @@ import glob
 from widom_rowlinson.paths import MOVIES, TRANSITIONS, require_data
 import os
 import networkx as nx
+from numba import njit
+
+@njit(cache=True)
+def _metropolis_kernel(nodes, indices, adjacency, trials, X, z):
+    for j in range(len(indices)):
+        i = indices[j]
+        current = nodes[i]
+        trial = trials[j]
+
+        if trial == 0:
+            if current != 0 and X[j] < 1.0 / z:
+                nodes[i] = 0
+            continue
+
+        if current == 0 and X[j] >= z:
+            continue
+
+        conflict = False
+        for k in range(adjacency.shape[1]):
+            neighbor = nodes[adjacency[j, k]]
+            if neighbor != 0 and neighbor != trial:
+                conflict = True
+                break
+
+        if not conflict:
+            nodes[i] = trial
 
 
 def binder_cumulant(data: np.ndarray) -> float:
@@ -192,6 +218,7 @@ class LatticeSimulation:
     def bernoulli(self, p) -> bool:
         return self.rng.random() < p
 
+    '''
     def old_metropolis_step(self) -> None:
 
         nodes = self.lattice
@@ -236,7 +263,21 @@ class LatticeSimulation:
             update = emptying | filling | changing
 
             nodes[indices[update]] = I_trial[update]
+    '''
 
+    def old_metropolis_step(self) -> None:
+        for sub, indices in self.sublattices.items():
+            trials = self.rng.integers(0, self.M + 1, size=len(indices))
+            X = self.rng.random(len(indices))
+
+            _metropolis_kernel(
+                self.lattice,
+                indices,
+                self.sub_adjacency[sub],
+                trials,
+                X,
+                self.z,
+            )
 
     def metropolis_step(self) -> None:
         nodes = self.lattice

@@ -62,7 +62,7 @@ def output_path(action, sp):
 
     M, L = int(sp["M"]), int(sp["L"])
     if action == "densities":
-        return paths.FREE_ENERGY / lat / f"M{M}" / f"run_{int(sp['run'])}.npz"
+        return paths.FREE_ENERGY / lat / f"M{M}" / f"run_{int(sp['run'])}L_{int(sp['L'])}.npz"
     z = f"{float(sp['z']):.3f}".replace(".", "-")
     if action == "sweep":
         return paths.SWEEPING / f"M{M}_z{z}_lat-{lat}.npy"

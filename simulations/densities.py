@@ -65,8 +65,8 @@ if __name__ == "__main__":
 
     WR = LatticeSimulation(0, L, M, lat, p=0.75, rng=rng)
     d, _ ,_ = WR.run_increment(
-                                                                equilibration=200000,
-                                                                steps=100000,
+                                                                equilibration=400000,
+                                                                steps=500000,
                                                                 z_step=0.5,
                                                                 z_max=25,
                                                             )

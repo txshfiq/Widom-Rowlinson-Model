@@ -16,9 +16,9 @@ def simulation_statepoints():
 
 
 def density_statepoints():
-    for L in [15, 30, 45, 60, 75]:
-        for M in [25, 30, 35, 40, 45]:
-            for run in range(20):
+    for L in [21, 24, 27, 30, 33, 36, 39, 42]:
+        for M in [30, 40]:
+            for run in range(50):
                 yield {"M": M, "L": L, "lat": "triangular", "run": run + 1}
 
 
