@@ -181,6 +181,14 @@ class LatticeSimulation:
             for sub, indices in self.sublattices.items()
         }
 
+        self.sublattice_indices = [
+            np.array([
+                site for site, sub in self.sublattices_dict.items()
+                if sub == i
+            ], dtype=np.intp)
+            for i in range(self.k)
+        ]
+
 
         if param is None:
             param = []
@@ -322,15 +330,16 @@ class LatticeSimulation:
         return abs(total)
 
     def density(self, lattice: np.ndarray) -> float:
-        return sum(n != 0 for n in lattice) / len(lattice)
+        return np.count_nonzero(lattice) / len(lattice)
 
 
     def crystal(self, lattice: np.ndarray) -> float:
-        densities = np.zeros(self.k)
-        for i in range(self.k):
-            sublattice_sites = [site for site, sub in self.sublattices_dict.items() if sub == i]
-            densities[i] = sum(lattice[site] != 0 for site in sublattice_sites) / len(sublattice_sites)
-        return np.std(densities) * ((self.k) / np.sqrt(self.k - 1))
+        densities = np.array([
+            np.count_nonzero(lattice[sites]) / len(sites)
+            for sites in self.sublattice_indices
+        ])
+
+        return np.std(densities) * (self.k / np.sqrt(self.k - 1))
 
     def run(self, steps: int, equilibration: int, sim_type: str = "old", save_states: bool = False) -> Union[tuple[pd.DataFrame, float], tuple[pd.DataFrame, float, np.ndarray]]:
         if steps <= equilibration:
